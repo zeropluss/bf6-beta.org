@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ACE-Step, modelo de música IA, texto a música, generación de música, música IA, modelo de música de código abierto, ACE Studio, StepFun" />
+    <title>ACE-Step v1-3.5B – Modelo de Generación de Música IA | acestep.org</title>
+    <meta name="description" content="ACE-Step – Modelo de texto a música de código abierto con 3.5B de parámetros por ACE Studio y StepFun que ofrece generación de música de alta calidad y síntesis de audio creativa." />
+    <link rel="canonical" href="https://acestep.org/es">
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="mask-icon" href="images/favicon.svg" color="#8B5CF6" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://acestep.org/#website",
+          "url": "https://acestep.org/",
+          "name": "ACE-Step",
+          "publisher": { "@id": "https://acestep.org/#organization" },
+          "inLanguage": "es-ES"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://acestep.org/#organization",
+          "name": "ACE-Step",
+          "url": "https://acestep.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://acestep.org/images/logo.svg"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://acestep.org/es#webpage",
+          "url": "https://acestep.org/es",
+          "name": "ACE-Step v1-3.5B: Plataforma de Generación de Música IA",
+          "description": "ACE-Step emplea un innovador modelo de 3.5B parámetros para permitir la generación de música de alta calidad y la síntesis de audio creativa."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Inicio",
+              "item": "https://acestep.org/es"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=1.4">
+    <link rel="stylesheet" href="css/seo-styles.css?v=1.4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      html { scroll-behavior: smooth; }
+      .code-block pre, .code-block pre code {
+        color: #fff;
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .demo-item {
+        border-radius: 12px;
+        overflow: visible;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
+      .demo-video video {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="hero">
+        <nav>
+            <div class="logo">
+                <img src="images/favicon.svg" alt="ACE-Step Logo">
+                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">ACE-Step</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#overview">Resumen</a></li>
+                <li><a href="#features">Características</a></li>
+                <li><a href="#demos">Demos</a></li>
+                <li><a href="#installation">Instalación</a></li>
+                <li><a href="#technical">Técnico</a></li>
+                <li><a href="https://github.com/ace-step/ACE-Step" class="github-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                <li class="lang-switcher">
+                    <div class="lang-switcher-btn">
+                        <i class="fas fa-globe lang-switcher-icon"></i>
+                        <span>Español</span>
+                    </div>
+                    <div class="lang-dropdown">
+                        <a href="index.html" class="lang-option">Inglés</a>
+                        <a href="de.html" class="lang-option">Alemán</a>
+                        <a href="es.html" class="lang-option active">Español</a>
+                        <a href="fr.html" class="lang-option">Francés</a>
+                        <a href="ja.html" class="lang-option">Japonés</a>
+                        <a href="kr.html" class="lang-option">Coreano</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="menu-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="glitch" data-text="ACE-Step v1-3.5B">ACE-Step v1-3.5B</h1>
+                <h2>Modelo de IA para Generación de Música</h2>
+                <p>Un modelo de texto a música de código abierto con 3.5B de parámetros desarrollado por ACE Studio y StepFun que genera música original en diversos géneros con una coherencia y velocidad impresionantes.</p>
+                <div class="hero-buttons">
+                    <a href="#demos" class="btn primary">Escuchar Demos</a>
+                    <a href="#online-run-section" class="btn secondary">Probar Demo Online</a>
+                </div>
+            </div>
+            <div class="hero-video-container">
+                <video autoplay loop muted controls playsinline poster="images/hero-video-poster.jpg" src="videos/intro.mp4">
+                    Su navegador no soporta video HTML5.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <section id="online-run-section" class="section">
+        <div class="container">
+            <h2 class="section-title">Prueba ACE-Step Online</h2>
+            <div id="online-run-iframe-anchor" class="iframe-wrapper">
+              <div id="iframe-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; display:none; justify-content:center; align-items:center; flex-direction:column; background:#fff; z-index:10;">
+                <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_lk80fpsm.json" background="transparent" speed="1" style="width:150px; height:150px;" loop autoplay></lottie-player>
+                <p style="margin-top:10px;">Cargando Demo... <span id="countdown">2</span>s</p>
+              </div>
+              <iframe id="main-iframe" src="https://charlie0simmon-ace-step.hf.space" frameborder="0" scrolling="no" allow="clipboard-write; fullscreen"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="section section-overview">
+        <div class="container">
+            <h2 class="section-title">¿Qué es ACE-Step?</h2>
+            <div class="overview-content">
+                <div class="overview-text">
+                    <p>ACE-Step es un modelo de generación de música IA de vanguardia diseñado para crear música original y de alta calidad. Desarrollado por ACE Studio y StepFun y liberado bajo la licencia Apache 2.0, ofrece una coherencia musical y velocidad de generación impresionantes, rivalizando con las soluciones existentes.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-music"></i> Generación de música de alta fidelidad con rica armonía y melodía</li>
+                        <li><i class="fas fa-cogs"></i> Generación controlable mediante indicaciones de texto para género, estado de ánimo e instrumentos</li>
+                        <li><i class="fas fa-bolt"></i> Generación rápida: música de 4 minutos en ~20s en A100</li>
+                        <li><i class="fas fa-code-branch"></i> Código abierto con licencia Apache 2.0</li>
+                    </ul>
+                </div>
+                <div class="overview-image relative w-[1200px] h-[50px] overflow-hidden rounded-lg">
+                    <video autoplay muted loop playsinline controls class="absolute inset-0 w-full h-full object-cover transform origin-center">
+                        <source src="videos/sample.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section section-features">
+        <div class="container">
+            <h2 class="section-title">Características Principales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>Calidad Musical Superior</h3>
+                    <p>ACE-Step produce música increíblemente rica y coherente con melodías, armonías y ritmos complejos. Los modelos avanzados de IA crean composiciones que son tanto originales como atractivas.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Generación de Texto a Música</h3>
+                    <p>Genere fácilmente música en varios géneros proporcionando descripciones de texto. Especifique el estado de ánimo, los instrumentos, el tempo y más para guiar el proceso creativo.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clone"></i></div>
+                    <h3>Rápido y Eficiente</h3>
+                    <p>Aprovechando una arquitectura optimizada, ACE-Step puede generar varios minutos de música en segundos en hardware capaz, lo que lo hace ideal para la creación rápida de prototipos y la exploración creativa.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>Código Abierto</h3>
+                    <p>Liberado bajo la licencia Apache 2.0, permitiendo el uso gratuito tanto para fines personales como comerciales. Los pesos completos del modelo y el código están disponibles en GitHub.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demos" class="section section-demos">
+        <div class="container">
+            <h2 class="section-title">MUESTRAS DE CANCIONES</h2>
+            <div class="demos-wrapper">
+                <div class="demo-content">
+                    <div class="demo-panel active" id="all-panel">
+                        <div class="demo-grid">
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dark_electro.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Electro Oscuro</h3><p>Electro Oscuro - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/disco.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Disco</h3><p>Disco - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/electronic_rap_waves_on.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Rap Electrónico Ondas Encendidas</h3><p>Rap Electrónico Ondas Encendidas - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/hiphop_rap_shirt_song.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Canción Camisa Rap Hiphop</h3><p>Canción Camisa Rap Hiphop - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/opera_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ópera Femenina</h3><p>Ópera Femenina - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dance_party.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Fiesta Dance</h3><p>Fiesta Dance - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/minimal_techno.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Techno Minimal</h3><p>Techno Minimal - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/psychedelic.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Psicodélico</h3><p>Psicodélico - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/saxphone_jazz.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Jazz Saxofón</h3><p>Jazz Saxofón - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/orchestral_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Rock Orquestal</h3><p>Rock Orquestal - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/world_sad.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Mundo Triste</h3><p>Mundo Triste - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/acid_house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Acid House</h3><p>Acid House - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/acappella.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Acapella</h3><p>Acapella - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/bbox.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Beatbox</h3><p>Beatbox - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/drum_bass.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Drum and Bass</h3><p>Drum and Bass - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/female_nana.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Nana Femenina</h3><p>Nana Femenina - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sonata_piano_violin.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Sonata Piano Violín</h3><p>Sonata Piano Violín - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/tango_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Tango Guitarra</h3><p>Tango Guitarra - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/trance.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Trance</h3><p>Trance - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/violin_solo.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Solo de Violín</h3><p>Solo de Violín - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dark_atmospheric.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Atmosférico Oscuro</h3><p>Atmosférico Oscuro - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/electro_house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Electro House</h3><p>Electro House - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/folk_rnb_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Folk R&B Femenino</h3><p>Folk R&B Femenino - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/french_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Pop Francés</h3><p>Pop Francés - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/german_dance.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dance Alemán</h3><p>Dance Alemán - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/hip-house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Hip-House</h3><p>Hip-House - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/italian_folk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Folk Italiano</h3><p>Folk Italiano - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/jpop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>J-Pop</h3><p>J-Pop - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/kpop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>K-Pop</h3><p>K-Pop - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/mandopop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Mandopop</h3><p>Mandopop - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/portuguese_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Pop Portugués</h3><p>Pop Portugués - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/russian_folk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Folk Ruso</h3><p>Folk Ruso - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/spanish_song.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Canción Española</h3><p>Canción Española - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Muestra Original</h3><p>Muestra de música original por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance1.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Retoma: Varianza 1</h3><p>Variación de retoma musical: Varianza 1.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance2.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Retoma: Varianza 2</h3><p>Variación de retoma musical: Varianza 2.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance3.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Retoma: Varianza 3</h3><p>Variación de retoma musical: Varianza 3.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance4.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Retoma: Varianza 4</h3><p>Variación de retoma musical: Varianza 4.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance5.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Retoma: Varianza 5</h3><p>Variación de retoma musical: Varianza 5.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance6.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Retoma: Varianza 6</h3><p>Variación de retoma musical: Varianza 6.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/a_repaint_orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Repintar: A Original</h3><p>Audio original para ejemplo de repintado A.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Repintar: Femenino (0 30 Varianza10)</h3><p>Segmento repintado (0 30 Varianza10) cambiando a Femenino.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_genre.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Repintar: Género (0 30 Varianza10)</h3><p>Segmento repintado (0 30 Varianza10) cambiando a Género.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_lyrics.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Repintar: Letras (0 30 Varianza10)</h3><p>Segmento repintado (0 30 Varianza10) cambiando a Letras.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance7.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Repintar: Varianza 7 (0-30s)</h3><p>Segmento repintado (0-30s) con varianza 7.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_a_orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: A Orig</h3><p>Demostración de edición de audio: A Orig.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_kid.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Niño</h3><p>Demostración de edición de audio: Niño.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_old.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Viejo</h3><p>Demostración de edición de audio: Viejo.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_spotify.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Spotify</h3><p>Demostración de edición de audio: Spotify.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_cry.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Llanto</h3><p>Demostración de edición de audio: Llanto.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_french.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Francés</h3><p>Demostración de edición de audio: Francés.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_german.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Alemán</h3><p>Demostración de edición de audio: Alemán.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_ja.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Japonés</h3><p>Demostración de edición de audio: Japonés.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_ko.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Coreano</h3><p>Demostración de edición de audio: Coreano.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_zh.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Ejemplo de Edición: Chino</h3><p>Demostración de edición de audio: Chino.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_in_you_i_see.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Letras a Vocal: En Ti Veo</h3><p>Generación vocal a partir de letras: En Ti Veo.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_lemonade.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Letras a Vocal: Limonada</h3><p>Generación vocal a partir de letras: Limonada.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_turn_me_on.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Letras a Vocal: Enciéndeme</h3><p>Generación vocal a partir de letras: Enciéndeme.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_whispering_shadows.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Letras a Vocal: Sombras Susurrantes</h3><p>Generación vocal a partir de letras: Sombras Susurrantes.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_you_been_chosen_too.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Letras a Vocal: Tú También Has Sido Elegido</h3><p>Generación vocal a partir de letras: Tú También Has Sido Elegido.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_acounstic_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Guitarra Acústica</h3><p>Muestra generada: Guitarra Acústica.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_bass.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Bajo</h3><p>Muestra generada: Bajo.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_drums.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Batería</h3><p>Muestra generada: Batería.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_drums_grooves.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Ritmos de Batería</h3><p>Muestra generada: Ritmos de Batería.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_edrum.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Batería Electrónica</h3><p>Muestra generada: Batería Electrónica.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_electric_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Guitarra Eléctrica</h3><p>Muestra generada: Guitarra Eléctrica.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_erhu.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Erhu</h3><p>Muestra generada: Erhu.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_flute.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Flauta</h3><p>Muestra generada: Flauta.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Guitarra</h3><p>Muestra generada: Guitarra.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_hand_pan.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Hand Pan</h3><p>Muestra generada: Hand Pan.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_koto.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Koto</h3><p>Muestra generada: Koto.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/country_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Rock Country</h3><p>Rock Country - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/black_metal.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Black Metal</h3><p>Black Metal - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/alternative_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Rock Alternativo</h3><p>Rock Alternativo - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/afro_cuban.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Afrocubano</h3><p>Afrocubano - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dead_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Rock Muerto</h3><p>Rock Muerto - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/cyberpunk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Cyberpunk</h3><p>Cyberpunk - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dubstep.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Dubstep</h3><p>Dubstep - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/surf_music.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Música Surf</h3><p>Música Surf - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/female_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Pop Femenino</h3><p>Pop Femenino - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/funk_pop_neon_lights.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Funk Pop Luces de Neón</h3><p>Funk Pop Luces de Neón - música generada por ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/ace_step.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Tema ACE-Step</h3><p>Música tema para ACE-Step.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_violin.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Violín</h3><p>Muestra generada: Violín.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_synth.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Sintetizador</h3><p>Muestra generada: Sintetizador.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_saxphone.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Saxofón</h3><p>Muestra generada: Saxofón.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_pad.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Pad</h3><p>Muestra generada: Pad.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_lead_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>Texto a Muestras: Guitarra Principal</h3><p>Muestra generada: Guitarra Principal.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="demo-note">
+                    <em>Nota: Para obtener resultados óptimos, experimente con indicaciones de texto detalladas. El modelo mejora continuamente con las contribuciones de la comunidad.</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section section-how-it-works">
+      <div class="container">
+        <h2 class="section-title">Cómo Funciona: De Texto a Música Expresiva</h2>
+        
+        <div class="how-it-works-diagram-container">
+          <img src="images/ACE-Step_framework.png" alt="Diagrama de Flujo de Trabajo de ACE-Step" class="how-it-works-diagram-image">
+        </div>
+
+        <div class="how-it-works-flow-container">
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-pencil-ruler"></i>
+              <h3>1. Crea tu Indicación</h3>
+            </div>
+            <p>Escribe una descripción detallada en texto de la música que quieres crear. Especifica género, estado de ánimo, instrumentos, tempo y cualquier otra característica deseada.</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-sliders-h"></i>
+              <h3>2. (Opcional) Controles Avanzados</h3>
+            </div>
+            <p>Para un control más detallado, explora los parámetros avanzados disponibles en la interfaz de generación o en el código para aspectos como la estructura de la canción o matices específicos de instrumentos.</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-cogs"></i>
+              <h3>3. Genera la Música</h3>
+            </div>
+            <p>Ejecuta el modelo ACE-Step (ya sea localmente a través de la aplicación o usando la demo online). El modelo procesa tu indicación y genera una pieza musical original.</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-headphones-alt"></i>
+              <h3>4. Escucha e Itera</h3>
+            </div>
+            <p>Reproduce el audio generado. Refina tu indicación y regenera para explorar diferentes ideas musicales. Descarga el archivo de audio para tus proyectos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="installation" class="section section-installation">
+        <div class="container">
+            <h2 class="section-title">Cómo Instalar y Usar ACE-Step: Guía Rápida</h2>
+            <div class="installation-flow">
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-laptop-code"></i> 1. Configuración del Entorno</h4>
+                    <ul>
+                        <li><strong>Prerrequisitos:</strong> Python 3.10, Conda (recomendado) o venv, Git.</li>
+                        <li><strong>Crear y Activar Entorno:</strong>
+                            <div class="code-block-inline"><pre><code># Conda
+conda create -n ace_step python=3.10 -y
+conda activate ace_step</code></pre></div>
+                            <em>(Ver guía completa para venv en diferentes SO)</em>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-download"></i> 2. Instalación</h4>
+                    <ul>
+                        <li><strong>Clonar Repositorio:</strong> <code>git clone https://github.com/ace-step/ACE-Step.git && cd ACE-Step</code></li>
+                        <li><strong>Instalar PyTorch:</strong> Visita <a href="https://pytorch.org/get-started/locally/" target="_blank">pytorch.org</a> para el comando específico de tu sistema.</li>
+                        <li><strong>Instalar Requisitos:</strong> <code>pip install -r requirements.txt</code></li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-rocket"></i> 3. Ejecutando ACE-Step</h4>
+                    <ul>
+                        <li><strong>Lanzar:</strong> <code>python app.py</code></li>
+                        <li><strong>Acceder a la UI:</strong> Abre <code>http://127.0.0.1:7865</code> en tu navegador.</li>
+                        <li><em>(Argumentos de línea de comandos avanzados disponibles para puerto, GPU, compartir, etc.)</em></li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-tasks"></i> 4. Usando la Interfaz (Características Clave)</h4>
+                    <ul>
+                        <li><strong>Text2Music:</strong> Genera audio a partir de indicaciones de texto y letras.</li>
+                        <li><strong>Retoma:</strong> Crea variaciones de generaciones previas.</li>
+                        <li><strong>Repintado:</strong> Regenera selectivamente partes de una pista de audio.</li>
+                        <li><strong>Editar:</strong> Modifica etiquetas o letras (opción para preservar melodía).</li>
+                        <li><strong>Extender:</strong> Alarga pistas de audio existentes.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="technical" class="section section-paper">
+        <div class="container">
+            <h2 class="section-title">Aspectos Técnicos Destacados de ACE-Step</h2>
+            
+            <div class="technical-highlights-diagram-container">
+                <img src="images/application_map.png" alt="Diagrama del Mapa de Aplicación de ACE-Step" class="technical-highlights-diagram-image">
+            </div>
+
+            <div class="technical-flow">
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-brain"></i> Concepto Central y Arquitectura</h4>
+                    <ul>
+                        <li><strong>Modelo Fundacional de Código Abierto:</strong> Aspira a ser el "Stable Diffusion para la música".</li>
+                        <li><strong>Arquitectura:</strong> Integra generación basada en Difusión, AutoEncoder de Compresión Profunda (DCAE) y un Transformador Lineal ligero.</li>
+                        <li><strong>Alineación Semántica:</strong> Usa MERT & m-hubert (REPA) para un entrenamiento mejorado.</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-rocket"></i> Rendimiento Clave</h4>
+                    <ul>
+                        <li><strong>Velocidad:</strong> Genera ~4 minutos de música en 20 segundos (NVIDIA A100).</li>
+                        <li><strong>Calidad:</strong> Coherencia musical superior, alineación de letras y detalle acústico de grano fino.</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-sliders-h"></i> Controlabilidad Sin Entrenamiento</h4>
+                    <ul>
+                        <li><strong>Generación de Variaciones:</strong> Ajusta la mezcla de ruido para salidas diversas.</li>
+                        <li><strong>Repintado:</strong> Regenera secciones de audio específicas con restricciones de máscara.</li>
+                        <li><strong>Edición de Letras:</strong> Modifica letras preservando melodía/voces mediante tecnología flow-edit.</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-puzzle-piece"></i> Aplicaciones Afinadas con LoRa</h4>
+                    <ul>
+                        <li><strong>Lyric2Vocal:</strong> Genera muestras vocales directamente desde las letras.</li>
+                        <li><strong>Text2Samples:</strong> Crea bucles instrumentales y SFX a partir de texto.</li>
+                    </ul>
+                </div>
+                
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Limitaciones Conocidas</h4>
+                    <ul>
+                        <li>Inconsistencia en la salida (sensible a semilla/duración).</li>
+                        <li>Algunas debilidades específicas de estilo.</li>
+                        <li>La calidad de la síntesis vocal y la granularidad del control son áreas de mejora continua.</li>
+                    </ul>
+                </div>
+                 <div class="paper-links" style="text-align: center; margin-top: 20px;">
+                        <a href="https://github.com/ace-step/ACE-Step" class="btn secondary" target="_blank"><i class="fab fa-github"></i> Repositorio GitHub</a>
+                        <a href="https://ace-step-ace-step.hf.space" class="btn primary" target="_blank"><i class="fas fa-globe"></i> Demo Online</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/favicon.svg" alt="Logo ACE-Step">
+                    <h2>ACE-Step</h2>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>Proyecto</h3>
+                        <ul>
+                            <li><a href="#overview">Resumen</a></li>
+                            <li><a href="#features">Características</a></li>
+                            <li><a href="#demos">Demos</a></li>
+                            <li><a href="#installation">Instalación</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>Recursos</h3>
+                        <ul>
+                            <li><a href="https://github.com/ace-step/ACE-Step" target="_blank">GitHub</a></li>
+                            <li><a href="https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B" target="_blank">Modelo en Hugging Face</a></li>
+                            <li><a href="https://ace-step.com" target="_blank">Página del Proyecto (Ejemplo)</a></li> 
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ACE-Step. Modelo de IA para Generación de Música.</p>
+                <div class="footer-disclaimer-group" style="font-size: 0.85em; color: #6c757d; margin: 10px 0;">
+                  <p style="margin-bottom: 5px;">Este sitio web es un proyecto independiente de entusiastas de la IA.</p>
+                  <p style="margin-bottom: 5px;">No está oficialmente afiliado, respaldado ni conectado con los equipos de ACE Studio o StepFun,</p>
+                  <p>pero tiene como objetivo promover y proporcionar información sobre el modelo ACE-Step.</p>
+                </div>
+                <div class="footer-lang-switch">
+                  <a href="index.html">EN</a> |
+                  <a href="de.html">DE</a> |
+                  <a href="es.html" class="active">ES</a> |
+                  <a href="fr.html">FR</a> |
+                  <a href="ja.html">JA</a> |
+                  <a href="kr.html">KR</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/seo-animations.js" defer></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script defer data-domain="acestep.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3T4GPS7ZK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-C3T4GPS7ZK');
+    </script>
+</body>
+</html>

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ACE-Step, ACE-Step v1-3.5B, AI 음악 모델, 텍스트를 음악으로, 음악 생성, AI 음악, 오픈 소스 음악 모델, ACE Studio, StepFun" />
+    <title>ACE-Step v1-3.5B – AI 음악 생성 모델 | acestep.org</title>
+    <meta name="description" content="ACE-Step – ACE Studio와 StepFun이 개발한 오픈 소스 3.5B 파라미터 텍스트-음악 변환 모델로, 고품질 음악 생성과 창의적인 오디오 합성을 제공합니다." />
+    <link rel="canonical" href="https://acestep.org/kr">
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="mask-icon" href="images/favicon.svg" color="#8B5CF6" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://acestep.org/#website",
+          "url": "https://acestep.org/",
+          "name": "ACE-Step",
+          "publisher": { "@id": "https://acestep.org/#organization" },
+          "inLanguage": "ko-KR"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://acestep.org/#organization",
+          "name": "ACE-Step",
+          "url": "https://acestep.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://acestep.org/images/logo.svg"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://acestep.org/kr#webpage",
+          "url": "https://acestep.org/kr",
+          "name": "ACE-Step v1-3.5B: AI 음악 생성 플랫폼",
+          "description": "ACE-Step은 혁신적인 3.5B 파라미터 모델을 사용하여 고품질 음악 생성 및 창의적인 오디오 합성을 가능하게 합니다."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "홈",
+              "item": "https://acestep.org/kr"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=1.4">
+    <link rel="stylesheet" href="css/seo-styles.css?v=1.4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      html { scroll-behavior: smooth; }
+      .code-block pre, .code-block pre code {
+        color: #fff;
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .demo-item {
+        border-radius: 12px;
+        overflow: visible;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
+      .demo-video video {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="hero">
+        <nav>
+            <div class="logo">
+                <img src="images/favicon.svg" alt="ACE-Step Logo">
+                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">ACE-Step</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#overview">개요</a></li>
+                <li><a href="#features">특징</a></li>
+                <li><a href="#demos">데모</a></li>
+                <li><a href="#installation">설치</a></li>
+                <li><a href="#technical">기술 정보</a></li>
+                <li><a href="https://github.com/ace-step/ACE-Step" class="github-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                <li class="lang-switcher">
+                    <div class="lang-switcher-btn">
+                        <i class="fas fa-globe lang-switcher-icon"></i>
+                        <span>한국어</span>
+                    </div>
+                    <div class="lang-dropdown">
+                        <a href="index.html" class="lang-option">English</a>
+                        <a href="de.html" class="lang-option">Deutsch</a>
+                        <a href="es.html" class="lang-option">Español</a>
+                        <a href="fr.html" class="lang-option">Français</a>
+                        <a href="ja.html" class="lang-option">日本語</a>
+                        <a href="kr.html" class="lang-option active">한국어</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="menu-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="glitch" data-text="ACE-Step v1-3.5B">ACE-Step v1-3.5B</h1>
+                <h2>음악 생성을 위한 AI 모델</h2>
+                <p>ACE Studio와 StepFun이 개발한 오픈 소스 3.5B 파라미터 텍스트-음악 변환 모델로, 인상적인 일관성과 속도로 다양한 장르의 독창적인 음악을 생성합니다.</p>
+                <div class="hero-buttons">
+                    <a href="#demos" class="btn primary">데모 듣기</a>
+                    <a href="#online-run-section" class="btn secondary">온라인 데모 체험</a>
+                </div>
+            </div>
+            <div class="hero-video-container">
+                <video autoplay loop muted controls playsinline poster="images/hero-video-poster.jpg" src="videos/intro.mp4">
+                    귀하의 브라우저는 HTML5 비디오를 지원하지 않습니다.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <section id="online-run-section" class="section">
+        <div class="container">
+            <h2 class="section-title">ACE-Step 온라인 체험</h2>
+            <div id="online-run-iframe-anchor" class="iframe-wrapper">
+              <div id="iframe-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; display:none; justify-content:center; align-items:center; flex-direction:column; background:#fff; z-index:10;">
+                <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_lk80fpsm.json" background="transparent" speed="1" style="width:150px; height:150px;" loop autoplay></lottie-player>
+                <p style="margin-top:10px;">데모 로드 중... <span id="countdown">2</span>초</p>
+              </div>
+              <iframe id="main-iframe" src="https://charlie0simmon-ace-step.hf.space" frameborder="0" scrolling="no" allow="clipboard-write; fullscreen"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="section section-overview">
+        <div class="container">
+            <h2 class="section-title">ACE-Step이란 무엇인가요?</h2>
+            <div class="overview-content">
+                <div class="overview-text">
+                    <p>ACE-Step은 독창적이고 고품질의 음악을 만들기 위해 설계된 최첨단 AI 음악 생성 모델입니다. ACE Studio와 StepFun이 개발하고 Apache 2.0 라이선스로 배포되었으며, 기존 솔루션에 필적하는 인상적인 음악적 일관성과 생성 속도를 제공합니다.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-music"></i> 풍부한 하모니와 멜로디를 갖춘 고품질 음악 생성</li>
+                        <li><i class="fas fa-cogs"></i> 장르, 분위기, 악기에 대한 텍스트 프롬프트를 통한 제어 가능한 생성</li>
+                        <li><i class="fas fa-bolt"></i> 빠른 생성: A100에서 4분 분량 음악을 약 20초 만에 생성</li>
+                        <li><i class="fas fa-code-branch"></i> Apache 2.0 라이선스를 사용하는 오픈 소스</li>
+                    </ul>
+                </div>
+                <div class="overview-image relative w-[1200px] h-[50px] overflow-hidden rounded-lg">
+                    <video autoplay muted loop playsinline controls class="absolute inset-0 w-full h-full object-cover transform origin-center">
+                        <source src="videos/sample.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section section-features">
+        <div class="container">
+            <h2 class="section-title">주요 특징</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>우수한 음악 품질</h3>
+                    <p>ACE-Step은 복잡한 멜로디, 하모니, 리듬을 갖춘 놀랍도록 풍부하고 일관된 음악을 제작합니다. 고급 AI 모델은 독창적이고 매력적인 작곡을 만듭니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>텍스트-음악 변환 생성</h3>
+                    <p>텍스트 설명을 제공하여 다양한 장르의 음악을 쉽게 생성하세요. 분위기, 악기, 템포 등을 지정하여 창의적인 과정을 안내합니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clone"></i></div>
+                    <h3>빠르고 효율적</h3>
+                    <p>최적화된 아키텍처를 활용하는 ACE-Step은 고성능 하드웨어에서 몇 분 분량의 음악을 몇 초 만에 생성할 수 있어 신속한 프로토타이핑과 창의적인 탐색에 이상적입니다.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>오픈 소스</h3>
+                    <p>Apache 2.0 라이선스로 출시되어 개인 및 상업적 목적으로 자유롭게 사용할 수 있습니다. 전체 모델 가중치와 코드는 GitHub에서 제공됩니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demos" class="section section-demos">
+        <div class="container">
+            <h2 class="section-title">노래 샘플</h2>
+            <div class="demos-wrapper">
+                <div class="demo-content">
+                    <div class="demo-panel active" id="all-panel">
+                        <div class="demo-grid">
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dark_electro.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>다크 일렉트로</h3><p>다크 일렉트로 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/disco.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>디스코</h3><p>디스코 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/electronic_rap_waves_on.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>일렉트로닉 랩 웨이브스 온</h3><p>일렉트로닉 랩 웨이브스 온 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/hiphop_rap_shirt_song.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>힙합 랩 셔츠 송</h3><p>힙합 랩 셔츠 송 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/opera_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>오페라 여성</h3><p>오페라 여성 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dance_party.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>댄스 파티</h3><p>댄스 파티 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/minimal_techno.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>미니멀 테크노</h3><p>미니멀 테크노 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/psychedelic.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>사이키델릭</h3><p>사이키델릭 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/saxphone_jazz.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>색소폰 재즈</h3><p>색소폰 재즈 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/orchestral_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>오케스트라 록</h3><p>오케스트라 록 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/world_sad.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>월드 새드</h3><p>월드 새드 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/acid_house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>애시드 하우스</h3><p>애시드 하우스 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/acappella.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>아카펠라</h3><p>아카펠라 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/bbox.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>비트박스</h3><p>비트박스 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/drum_bass.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>드럼 앤 베이스</h3><p>드럼 앤 베이스 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/female_nana.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>여성 나나</h3><p>여성 나나 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sonata_piano_violin.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>소나타 피아노 바이올린</h3><p>소나타 피아노 바이올린 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/tango_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>탱고 기타</h3><p>탱고 기타 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/trance.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>트랜스</h3><p>트랜스 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/violin_solo.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>바이올린 솔로</h3><p>바이올린 솔로 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dark_atmospheric.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>다크 애트모스페릭</h3><p>다크 애트모스페릭 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/electro_house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>일렉트로 하우스</h3><p>일렉트로 하우스 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/folk_rnb_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>포크 R&B 여성</h3><p>포크 R&B 여성 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/french_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>프렌치 팝</h3><p>프렌치 팝 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/german_dance.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>저먼 댄스</h3><p>저먼 댄스 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/hip-house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>힙 하우스</h3><p>힙 하우스 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/italian_folk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>이탈리안 포크</h3><p>이탈리안 포크 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/jpop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>J팝</h3><p>J팝 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/kpop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>K팝</h3><p>K팝 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/mandopop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>만도팝</h3><p>만도팝 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/portuguese_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>포르투갈 팝</h3><p>포르투갈 팝 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/russian_folk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>러시안 포크</h3><p>러시안 포크 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/spanish_song.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>스페니쉬 송</h3><p>스페니쉬 송 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>원본 샘플</h3><p>ACE-Step의 원본 음악 샘플.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance1.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>재촬영 예시: Variance1</h3><p>음악 재촬영 변형: Variance1.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance2.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>재촬영 예시: Variance2</h3><p>음악 재촬영 변형: Variance2.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance3.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>재촬영 예시: Variance3</h3><p>음악 재촬영 변형: Variance3.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance4.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>재촬영 예시: Variance4</h3><p>음악 재촬영 변형: Variance4.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance5.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>재촬영 예시: Variance5</h3><p>음악 재촬영 변형: Variance5.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance6.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>재촬영 예시: Variance6</h3><p>음악 재촬영 변형: Variance6.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/a_repaint_orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>리페인트: A 원본</h3><p>리페인트 A 예시용 원본 오디오.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>리페인트: 여성 (0 30 Variance10)</h3><p>리페인트된 세그먼트 (0 30 Variance10) 여성으로 변경.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_genre.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>리페인트: 장르 (0 30 Variance10)</h3><p>리페인트된 세그먼트 (0 30 Variance10) 장르로 변경.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_lyrics.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>리페인트: 가사 (0 30 Variance10)</h3><p>리페인트된 세그먼트 (0 30 Variance10) 가사로 변경.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance7.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>리페인트: Variance 7 (0-30초)</h3><p>리페인트된 세그먼트 (0-30초) variance 7 적용.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_a_orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: A 원본</h3><p>오디오 편집 시연: A 원본.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_kid.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 아이</h3><p>오디오 편집 시연: 아이.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_old.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 노인</h3><p>오디오 편집 시연: 노인.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_spotify.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 스포티파이</h3><p>오디오 편집 시연: 스포티파이.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_cry.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 울음</h3><p>오디오 편집 시연: 울음.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_french.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 프랑스어</h3><p>오디오 편집 시연: 프랑스어.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_german.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 독일어</h3><p>오디오 편집 시연: 독일어.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_ja.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 일본어</h3><p>오디오 편집 시연: 일본어.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_ko.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 한국어</h3><p>오디오 편집 시연: 한국어.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_zh.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>편집 예시: 중국어</h3><p>오디오 편집 시연: 중국어.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_in_you_i_see.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>가사에서 보컬로: In You I See</h3><p>가사에서 보컬 생성: In You I See.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_lemonade.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>가사에서 보컬로: 레모네이드</h3><p>가사에서 보컬 생성: 레모네이드.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_turn_me_on.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>가사에서 보컬로: Turn Me On</h3><p>가사에서 보컬 생성: Turn Me On.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_whispering_shadows.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>가사에서 보컬로: 속삭이는 그림자</h3><p>가사에서 보컬 생성: 속삭이는 그림자.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_you_been_chosen_too.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>가사에서 보컬로: You Been Chosen Too</h3><p>가사에서 보컬 생성: You Been Chosen Too.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_acounstic_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 어쿠스틱 기타</h3><p>생성된 샘플: 어쿠스틱 기타.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_bass.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 베이스</h3><p>생성된 샘플: 베이스.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_drums.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 드럼</h3><p>생성된 샘플: 드럼.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_drums_grooves.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 드럼 그루브</h3><p>생성된 샘플: 드럼 그루브.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_edrum.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 이드럼</h3><p>생성된 샘플: 이드럼.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_electric_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 일렉트릭 기타</h3><p>생성된 샘플: 일렉트릭 기타.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_erhu.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 얼후</h3><p>생성된 샘플: 얼후.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_flute.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 플루트</h3><p>생성된 샘플: 플루트.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 기타</h3><p>생성된 샘플: 기타.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_hand_pan.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 핸드팬</h3><p>생성된 샘플: 핸드팬.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_koto.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 코토</h3><p>생성된 샘플: 코토.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/country_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>컨트리 록</h3><p>컨트리 록 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/black_metal.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>블랙 메탈</h3><p>블랙 메탈 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/alternative_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>얼터너티브 록</h3><p>얼터너티브 록 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/afro_cuban.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>아프로 큐반</h3><p>아프로 큐반 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dead_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>데드 록</h3><p>데드 록 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/cyberpunk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>사이버펑크</h3><p>사이버펑크 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dubstep.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>덥스텝</h3><p>덥스텝 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/surf_music.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>서프 뮤직</h3><p>서프 뮤직 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/female_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>여성 팝</h3><p>여성 팝 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/funk_pop_neon_lights.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>펑크 팝 네온 라이트</h3><p>펑크 팝 네온 라이트 - ACE-Step으로 생성된 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/ace_step.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ACE-Step 테마</h3><p>ACE-Step 테마 음악.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_violin.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 바이올린</h3><p>생성된 샘플: 바이올린.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_synth.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 신스</h3><p>생성된 샘플: 신스.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_saxphone.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 색소폰</h3><p>생성된 샘플: 색소폰.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_pad.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 패드</h3><p>생성된 샘플: 패드.</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_lead_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>텍스트에서 샘플로: 리드 기타</h3><p>생성된 샘플: 리드 기타.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="demo-note">
+                    <em>참고: 최적의 결과를 얻으려면 자세한 텍스트 프롬프트를 실험해 보세요. 모델은 커뮤니티 기여를 통해 지속적으로 개선되고 있습니다.</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section section-how-it-works">
+      <div class="container">
+        <h2 class="section-title">작동 방식: 텍스트에서 표현력이 풍부한 음악까지</h2>
+        
+        <div class="how-it-works-diagram-container">
+          <img src="images/ACE-Step_framework.png" alt="ACE-Step Workflow Diagram" class="how-it-works-diagram-image">
+        </div>
+
+        <div class="how-it-works-flow-container">
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-pencil-ruler"></i>
+              <h3>1. 프롬프트 작성</h3>
+            </div>
+            <p>만들고 싶은 음악에 대한 자세한 텍스트 설명을 작성합니다. 장르, 분위기, 악기, 템포 및 기타 원하는 특성을 지정합니다.</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-sliders-h"></i>
+              <h3>2. (선택 사항) 고급 제어</h3>
+            </div>
+            <p>더 세밀한 제어를 위해 생성 인터페이스나 코드에서 곡 구조 또는 특정 악기 뉘앙스와 같은 고급 매개변수를 탐색합니다.</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-cogs"></i>
+              <h3>3. 음악 생성</h3>
+            </div>
+            <p>ACE-Step 모델을 실행합니다(앱을 통해 로컬로 실행하거나 온라인 데모 사용). 모델은 프롬프트를 처리하고 독창적인 음악 작품을 생성합니다.</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-headphones-alt"></i>
+              <h3>4. 듣고 반복하기</h3>
+            </div>
+            <p>생성된 오디오를 재생합니다. 프롬프트를 수정하고 다시 생성하여 다양한 음악적 아이디어를 탐색합니다. 프로젝트에 사용할 오디오 파일을 다운로드합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="installation" class="section section-installation">
+        <div class="container">
+            <h2 class="section-title">ACE-Step 설치 및 사용 방법: 빠른 안내</h2>
+            <div class="installation-flow">
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-laptop-code"></i> 1. 환경 설정</h4>
+                    <ul>
+                        <li><strong>사전 요구 사항:</strong> Python 3.10, Conda (권장) 또는 venv, Git.</li>
+                        <li><strong>환경 생성 및 활성화:</strong>
+                            <div class="code-block-inline"><pre><code># Conda
+conda create -n ace_step python=3.10 -y
+conda activate ace_step</code></pre></div>
+                            <em>(다른 OS의 venv에 대한 전체 가이드 참조)</em>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-download"></i> 2. 설치</h4>
+                    <ul>
+                        <li><strong>리포지토리 복제:</strong> <code>git clone https://github.com/ace-step/ACE-Step.git && cd ACE-Step</code></li>
+                        <li><strong>PyTorch 설치:</strong> 시스템별 명령어는 <a href="https://pytorch.org/get-started/locally/" target="_blank">pytorch.org</a>를 방문하세요.</li>
+                        <li><strong>요구 사항 설치:</strong> <code>pip install -r requirements.txt</code></li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-rocket"></i> 3. ACE-Step 실행</h4>
+                    <ul>
+                        <li><strong>실행:</strong> <code>python app.py</code></li>
+                        <li><strong>UI 접속:</strong> 브라우저에서 <code>http://127.0.0.1:7865</code>를 엽니다.</li>
+                        <li><em>(포트, GPU, 공유 등을 위한 고급 명령줄 인수 사용 가능)</em></li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-tasks"></i> 4. 인터페이스 사용 (주요 기능)</h4>
+                    <ul>
+                        <li><strong>Text2Music:</strong> 텍스트 프롬프트와 가사로 오디오 생성.</li>
+                        <li><strong>재촬영:</strong> 이전 생성물의 변형 생성.</li>
+                        <li><strong>리페인팅:</strong> 오디오 트랙의 일부를 선택적으로 재생성.</li>
+                        <li><strong>편집:</strong> 태그 또는 가사 수정 (멜로디 보존 옵션).</li>
+                        <li><strong>확장:</strong> 기존 오디오 트랙 길이 늘리기.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="technical" class="section section-paper">
+        <div class="container">
+            <h2 class="section-title">ACE-Step 기술 하이라이트</h2>
+            
+            <div class="technical-highlights-diagram-container">
+                <img src="images/application_map.png" alt="ACE-Step Application Map Diagram" class="technical-highlights-diagram-image">
+            </div>
+
+            <div class="technical-flow">
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-brain"></i> 핵심 개념 및 아키텍처</h4>
+                    <ul>
+                        <li><strong>오픈 소스 기반 모델:</strong> "음악을 위한 스테이블 디퓨전"을 목표로 합니다.</li>
+                        <li><strong>아키텍처:</strong> 확산 기반 생성, 심층 압축 오토인코더(DCAE) 및 경량 선형 트랜스포머를 통합합니다.</li>
+                        <li><strong>의미론적 정렬:</strong> 향상된 학습을 위해 MERT 및 m-hubert(REPA)를 사용합니다.</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-rocket"></i> 주요 성능</h4>
+                    <ul>
+                        <li><strong>속도:</strong> NVIDIA A100에서 약 20초 만에 4분 분량의 음악 생성.</li>
+                        <li><strong>품질:</strong> 뛰어난 음악적 일관성, 가사 정렬 및 세밀한 음향 디테일.</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-sliders-h"></i> 학습 없는 제어 가능성</h4>
+                    <ul>
+                        <li><strong>변형 생성:</strong> 다양한 출력을 위해 노이즈 믹스 조정.</li>
+                        <li><strong>리페인팅:</strong> 마스크 제약 조건으로 특정 오디오 섹션 재생성.</li>
+                        <li><strong>가사 편집:</strong> 플로우 편집 기술을 통해 멜로디/보컬을 보존하며 가사 수정.</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-puzzle-piece"></i> LoRa 미세 조정 애플리케이션</h4>
+                    <ul>
+                        <li><strong>Lyric2Vocal:</strong> 가사에서 직접 보컬 샘플 생성.</li>
+                        <li><strong>Text2Samples:</strong> 텍스트에서 악기 루프 및 SFX 생성.</li>
+                    </ul>
+                </div>
+                
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 알려진 한계점</h4>
+                    <ul>
+                        <li>출력 불일치 (시드/길이 민감성).</li>
+                        <li>일부 스타일 특정 약점.</li>
+                        <li>보컬 합성 품질 및 제어 세분성은 지속적인 개선 영역입니다.</li>
+                    </ul>
+                </div>
+                 <div class="paper-links" style="text-align: center; margin-top: 20px;">
+                        <a href="https://github.com/ace-step/ACE-Step" class="btn secondary" target="_blank"><i class="fab fa-github"></i> GitHub 저장소</a>
+                        <a href="https://ace-step-ace-step.hf.space" class="btn primary" target="_blank"><i class="fas fa-globe"></i> 온라인 데모</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/favicon.svg" alt="ACE-Step Logo">
+                    <h2>ACE-Step</h2>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>프로젝트</h3>
+                        <ul>
+                            <li><a href="#overview">개요</a></li>
+                            <li><a href="#features">특징</a></li>
+                            <li><a href="#demos">데모</a></li>
+                            <li><a href="#installation">설치</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>자료</h3>
+                        <ul>
+                            <li><a href="https://github.com/ace-step/ACE-Step" target="_blank">GitHub</a></li>
+                            <li><a href="https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B" target="_blank">Hugging Face 모델</a></li>
+                            <li><a href="https://ace-step.com" target="_blank">프로젝트 페이지 (예시)</a></li> 
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ACE-Step. 음악 생성을 위한 AI 모델.</p>
+                <div class="footer-disclaimer-group" style="font-size: 0.85em; color: #6c757d; margin: 10px 0;">
+                  <p style="margin-bottom: 5px;">이 웹사이트는 AI 애호가들의 독립적인 프로젝트입니다.</p>
+                  <p style="margin-bottom: 5px;">ACE Studio 또는 StepFun 팀과 공식적으로 제휴, 보증 또는 연결되어 있지 않지만,</p>
+                  <p>ACE-Step 모델에 대한 정보를 홍보하고 제공하는 것을 목표로 합니다.</p>
+                </div>
+                <div class="footer-lang-switch">
+                  <a href="index.html">EN</a> |
+                  <a href="de.html">DE</a> |
+                  <a href="es.html">ES</a> |
+                  <a href="fr.html">FR</a> |
+                  <a href="ja.html">JA</a> |
+                  <a href="kr.html" class="active">KR</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/seo-animations.js" defer></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script defer data-domain="acestep.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3T4GPS7ZK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-C3T4GPS7ZK');
+    </script>
+</body>
+</html>

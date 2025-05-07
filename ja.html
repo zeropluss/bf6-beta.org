@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="ACE-Step, ACE-Step v1-3.5B, AI音楽モデル, テキスト音楽生成, 音楽生成, AI音楽, オープンソース音楽モデル, ACE Studio, StepFun" />
+    <title>ACE-Step v1-3.5B – AI音楽生成モデル | acestep.org</title>
+    <meta name="description" content="ACE-Step – ACE StudioとStepFunによるオープンソースの35億パラメータのテキストから音楽を生成するモデル。高品質な音楽生成と創造的なオーディオ合成を実現します。" />
+    <link rel="canonical" href="https://acestep.org/ja">
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="mask-icon" href="images/favicon.svg" color="#8B5CF6" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://acestep.org/#website",
+          "url": "https://acestep.org/",
+          "name": "ACE-Step",
+          "publisher": { "@id": "https://acestep.org/#organization" },
+          "inLanguage": "ja-JP"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://acestep.org/#organization",
+          "name": "ACE-Step",
+          "url": "https://acestep.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://acestep.org/images/logo.svg"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://acestep.org/#webpage",
+          "url": "https://acestep.org/",
+          "name": "ACE-Step v1-3.5B: AI音楽生成プラットフォーム",
+          "description": "ACE-Stepは、革新的な35億パラメータモデルを採用し、高品質な音楽生成と創造的なオーディオ合成を可能にします。"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "ホーム",
+              "item": "https://acestep.org/"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="css/styles.css?v=1.4">
+    <link rel="stylesheet" href="css/seo-styles.css?v=1.4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      html { scroll-behavior: smooth; }
+      .code-block pre, .code-block pre code {
+        color: #fff;
+      }
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+      .demo-item {
+        border-radius: 12px;
+        overflow: visible;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
+      .demo-video video {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    <div class="hero">
+        <nav>
+            <div class="logo">
+                <img src="images/favicon.svg" alt="ACE-Step Logo">
+                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">ACE-Step</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#overview">概要</a></li>
+                <li><a href="#features">特徴</a></li>
+                <li><a href="#demos">デモ</a></li>
+                <li><a href="#installation">インストール</a></li>
+                <li><a href="#technical">技術詳細</a></li>
+                <li><a href="https://github.com/ace-step/ACE-Step" class="github-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                <li class="lang-switcher">
+                    <div class="lang-switcher-btn">
+                        <i class="fas fa-globe lang-switcher-icon"></i>
+                        <span>日本語</span>
+                    </div>
+                    <div class="lang-dropdown">
+                        <a href="index.html" class="lang-option">英語</a>
+                        <a href="de.html" class="lang-option">ドイツ語</a>
+                        <a href="es.html" class="lang-option">スペイン語</a>
+                        <a href="fr.html" class="lang-option">フランス語</a>
+                        <a href="ja.html" class="lang-option active">日本語</a>
+                        <a href="kr.html" class="lang-option">韓国語</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="menu-toggle">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </nav>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="glitch" data-text="ACE-Step v1-3.5B">ACE-Step v1-3.5B</h1>
+                <h2>AI音楽生成モデル</h2>
+                <p>ACE StudioとStepFunによって開発されたオープンソースの35億パラメータのテキスト音楽生成モデル。多様なジャンルのオリジナル音楽を、驚異的な一貫性と速度で生成します。</p>
+                <div class="hero-buttons">
+                    <a href="#demos" class="btn primary">デモを聴く</a>
+                    <a href="#online-run-section" class="btn secondary">オンラインデモを試す</a>
+                </div>
+            </div>
+            <div class="hero-video-container">
+                <video autoplay loop muted controls playsinline poster="images/hero-video-poster.jpg" src="videos/intro.mp4">
+                    お使いのブラウザはHTML5ビデオをサポートしていません。
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <section id="online-run-section" class="section">
+        <div class="container">
+            <h2 class="section-title">ACE-Stepをオンラインで試す</h2>
+            <div id="online-run-iframe-anchor" class="iframe-wrapper">
+              <div id="iframe-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; display:none; justify-content:center; align-items:center; flex-direction:column; background:#fff; z-index:10;">
+                <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_lk80fpsm.json" background="transparent" speed="1" style="width:150px; height:150px;" loop autoplay></lottie-player>
+                <p style="margin-top:10px;">デモを読み込み中... <span id="countdown">2</span>秒</p>
+              </div>
+              <iframe id="main-iframe" src="https://charlie0simmon-ace-step.hf.space" frameborder="0" scrolling="no" allow="clipboard-write; fullscreen"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="overview" class="section section-overview">
+        <div class="container">
+            <h2 class="section-title">ACE-Stepとは？</h2>
+            <div class="overview-content">
+                <div class="overview-text">
+                    <p>ACE-Stepは、オリジナルで高品質な音楽を制作するために設計された最先端のAI音楽生成モデルです。ACE StudioとStepFunによって開発され、Apache 2.0ライセンスの下で公開されており、既存のソリューションに匹敵する印象的な音楽的一貫性と生成速度を実現します。</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-music"></i> 豊かなハーモニーとメロディーを備えた高忠実度な音楽生成</li>
+                        <li><i class="fas fa-cogs"></i> ジャンル、ムード、楽器のテキストプロンプトによる制御可能な生成</li>
+                        <li><i class="fas fa-bolt"></i> 高速生成：A100で4分の音楽を約20秒で生成</li>
+                        <li><i class="fas fa-code-branch"></i> Apache 2.0ライセンスのオープンソース</li>
+                    </ul>
+                </div>
+                <div class="overview-image relative w-[1200px] h-[50px] overflow-hidden rounded-lg">
+                    <video autoplay muted loop playsinline controls class="absolute inset-0 w-full h-full object-cover transform origin-center">
+                        <source src="videos/sample.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section section-features">
+        <div class="container">
+            <h2 class="section-title">主な特徴</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
+                    <h3>優れた音楽品質</h3>
+                    <p>ACE-Stepは、複雑なメロディー、ハーモニー、リズムを持つ、信じられないほど豊かで一貫性のある音楽を生成します。高度なAIモデルが、独創的で魅力的な楽曲を生み出します。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                    <h3>テキストからの音楽生成</h3>
+                    <p>テキスト記述を提供することで、さまざまなジャンルの音楽を簡単に生成できます。ムード、楽器、テンポなどを指定して、創造的なプロセスを導きます。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-clone"></i></div>
+                    <h3>高速かつ効率的</h3>
+                    <p>最適化されたアーキテクチャを活用することで、ACE-Stepは対応ハードウェア上で数分の音楽を数秒で生成でき、迅速なプロトタイピングや創造的な探求に最適です。</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
+                    <h3>オープンソース</h3>
+                    <p>Apache 2.0ライセンスの下でリリースされており、個人および商用目的での無料利用が可能です。完全なモデルの重みとコードはGitHubで入手できます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demos" class="section section-demos">
+        <div class="container">
+            <h2 class="section-title">ソングサンプル</h2>
+            <div class="demos-wrapper">
+                <div class="demo-content">
+                    <div class="demo-panel active" id="all-panel">
+                        <div class="demo-grid">
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dark_electro.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ダークエレクトロ</h3><p>ダークエレクトロ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/disco.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ディスコ</h3><p>ディスコ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/electronic_rap_waves_on.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>エレクトロニック・ラップ・ウェーブス・オン</h3><p>エレクトロニック・ラップ・ウェーブス・オン - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/hiphop_rap_shirt_song.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ヒップホップ・ラップ・シャツ・ソング</h3><p>ヒップホップ・ラップ・シャツ・ソング - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/opera_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>オペラ（女性）</h3><p>オペラ（女性） - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dance_party.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ダンスパーティー</h3><p>ダンスパーティー - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/minimal_techno.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ミニマルテクノ</h3><p>ミニマルテクノ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/psychedelic.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>サイケデリック</h3><p>サイケデリック - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/saxphone_jazz.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>サックスジャズ</h3><p>サックスジャズ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/orchestral_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>オーケストラルロック</h3><p>オーケストラルロック - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/world_sad.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ワールド（悲しい）</h3><p>ワールド（悲しい） - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/acid_house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>アシッドハウス</h3><p>アシッドハウス - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/acappella.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>アカペラ</h3><p>アカペラ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/bbox.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ビートボックス</h3><p>ビートボックス - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/drum_bass.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ドラムンベース</h3><p>ドラムンベース - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/female_nana.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>女性ボーカル（ナナ）</h3><p>女性ボーカル（ナナ） - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/sonata_piano_violin.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ソナタ（ピアノ・バイオリン）</h3><p>ソナタ（ピアノ・バイオリン） - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/tango_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>タンゴ（ギター）</h3><p>タンゴ（ギター） - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/trance.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>トランス</h3><p>トランス - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/violin_solo.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>バイオリンソロ</h3><p>バイオリンソロ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dark_atmospheric.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ダーク・アトモスフェリック</h3><p>ダーク・アトモスフェリック - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/electro_house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>エレクトロハウス</h3><p>エレクトロハウス - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/folk_rnb_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>フォークR&B（女性）</h3><p>フォークR&B（女性） - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/french_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>フレンチポップ</h3><p>フレンチポップ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/german_dance.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ジャーマンダンス</h3><p>ジャーマンダンス - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/hip-house.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ヒップハウス</h3><p>ヒップハウス - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/italian_folk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>イタリアンフォーク</h3><p>イタリアンフォーク - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/jpop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>J-POP</h3><p>J-POP - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/kpop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>K-POP</h3><p>K-POP - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/mandopop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>マンドポップ</h3><p>マンドポップ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/portuguese_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ポルトガルポップ</h3><p>ポルトガルポップ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/russian_folk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ロシアンフォーク</h3><p>ロシアンフォーク - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/spanish_song.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>スパニッシュソング</h3><p>スパニッシュソング - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>オリジナルサンプル</h3><p>ACE-Stepによるオリジナル音楽サンプル。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance1.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リテイク例：バリアンス1</h3><p>音楽リテイクバリエーション：バリアンス1。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance2.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リテイク例：バリアンス2</h3><p>音楽リテイクバリエーション：バリアンス2。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance3.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リテイク例：バリアンス3</h3><p>音楽リテイクバリエーション：バリアンス3。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance4.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リテイク例：バリアンス4</h3><p>音楽リテイクバリエーション：バリアンス4。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance5.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リテイク例：バリアンス5</h3><p>音楽リテイクバリエーション：バリアンス5。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/retake_variance6.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リテイク例：バリアンス6</h3><p>音楽リテイクバリエーション：バリアンス6。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/a_repaint_orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リペイント：A オリジナル</h3><p>リペイントAの例のオリジナルオーディオ。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_female.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リペイント：女性 (0 30 バリアンス10)</h3><p>リペイントされたセグメント (0 30 バリアンス10) 女性に変更。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_genre.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リペイント：ジャンル (0 30 バリアンス10)</h3><p>リペイントされたセグメント (0 30 バリアンス10) ジャンルに変更。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance10_change_lyrics.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リペイント：歌詞 (0 30 バリアンス10)</h3><p>リペイントされたセグメント (0 30 バリアンス10) 歌詞に変更。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/repaint_0_30_variance7.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>リペイント：バリアンス7 (0-30秒)</h3><p>リペイントされたセグメント (0-30秒) バリアンス7。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_a_orig.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：A オリジナル</h3><p>オーディオ編集デモンストレーション：A オリジナル。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_kid.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：子供</h3><p>オーディオ編集デモンストレーション：子供。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_old.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：老人</h3><p>オーディオ編集デモンストレーション：老人。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_spotify.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：Spotify</h3><p>オーディオ編集デモンストレーション：Spotify。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_cry.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：泣き声</h3><p>オーディオ編集デモンストレーション：泣き声。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_french.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：フランス語</h3><p>オーディオ編集デモンストレーション：フランス語。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_german.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：ドイツ語</h3><p>オーディオ編集デモンストレーション：ドイツ語。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_ja.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：日本語</h3><p>オーディオ編集デモンストレーション：日本語。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_ko.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：韓国語</h3><p>オーディオ編集デモンストレーション：韓国語。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/edit_zh.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>編集例：中国語</h3><p>オーディオ編集デモンストレーション：中国語。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_in_you_i_see.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>歌詞からボーカルへ：In You I See</h3><p>歌詞からのボーカル生成：In You I See。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_lemonade.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>歌詞からボーカルへ：Lemonade</h3><p>歌詞からのボーカル生成：Lemonade。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_turn_me_on.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>歌詞からボーカルへ：Turn Me On</h3><p>歌詞からのボーカル生成：Turn Me On。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_whispering_shadows.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>歌詞からボーカルへ：Whispering Shadows</h3><p>歌詞からのボーカル生成：Whispering Shadows。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/lyrics2vocal_you_been_chosen_too.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>歌詞からボーカルへ：You Been Chosen Too</h3><p>歌詞からのボーカル生成：You Been Chosen Too。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_acounstic_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：アコースティックギター</h3><p>生成されたサンプル：アコースティックギター。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_bass.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：ベース</h3><p>生成されたサンプル：ベース。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_drums.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：ドラム</h3><p>生成されたサンプル：ドラム。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_drums_grooves.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：ドラムグルーヴ</h3><p>生成されたサンプル：ドラムグルーヴ。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_edrum.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：電子ドラム</h3><p>生成されたサンプル：電子ドラム。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_electric_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：エレキギター</h3><p>生成されたサンプル：エレキギター。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_erhu.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：二胡</h3><p>生成されたサンプル：二胡。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_flute.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：フルート</h3><p>生成されたサンプル：フルート。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：ギター</h3><p>生成されたサンプル：ギター。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_hand_pan.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：ハンドパン</h3><p>生成されたサンプル：ハンドパン。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_koto.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：琴</h3><p>生成されたサンプル：琴。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/country_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>カントリーロック</h3><p>カントリーロック - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/black_metal.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ブラックメタル</h3><p>ブラックメタル - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/alternative_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>オルタナティブロック</h3><p>オルタナティブロック - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/afro_cuban.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>アフロキューバン</h3><p>アフロキューバン - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dead_rock.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>デッドロック</h3><p>デッドロック - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/cyberpunk.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>サイバーパンク</h3><p>サイバーパンク - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/dubstep.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ダブステップ</h3><p>ダブステップ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/surf_music.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>サーフミュージック</h3><p>サーフミュージック - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/female_pop.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>女性ポップ</h3><p>女性ポップ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/funk_pop_neon_lights.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ファンクポップ・ネオンライツ</h3><p>ファンクポップ・ネオンライツ - ACE-Stepによって生成された音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/ace_step.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>ACE-Stepテーマ</h3><p>ACE-Stepのテーマ音楽。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_violin.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：バイオリン</h3><p>生成されたサンプル：バイオリン。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_synth.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：シンセ</h3><p>生成されたサンプル：シンセ。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_saxphone.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：サックス</h3><p>生成されたサンプル：サックス。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_pad.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：パッド</h3><p>生成されたサンプル：パッド。</p></div>
+                            </div>
+                            <div class="demo-item">
+                                <div class="demo-video">
+                                    <audio controls src="audios/text2samples_lead_guitar.opus"></audio>
+                                </div>
+                                <div class="demo-info"><h3>テキストからサンプルへ：リードギター</h3><p>生成されたサンプル：リードギター。</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="demo-note">
+                    <em>注：最適な結果を得るには、詳細なテキストプロンプトで試してみてください。モデルはコミュニティの貢献により継続的に改善されています。</em>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section section-how-it-works">
+      <div class="container">
+        <h2 class="section-title">仕組み：テキストから表現力豊かな音楽へ</h2>
+        
+        <div class="how-it-works-diagram-container">
+          <img src="images/ACE-Step_framework.png" alt="ACE-Step Workflow Diagram" class="how-it-works-diagram-image">
+        </div>
+
+        <div class="how-it-works-flow-container">
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-pencil-ruler"></i>
+              <h3>1. プロンプトを作成</h3>
+            </div>
+            <p>作成したい音楽の詳細なテキスト記述を作成します。ジャンル、ムード、楽器、テンポ、その他希望する特性を指定します。</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-sliders-h"></i>
+              <h3>2. (オプション) 高度なコントロール</h3>
+            </div>
+            <p>よりきめ細かい制御のために、生成インターフェースまたはコードで利用可能な高度なパラメータを探索し、曲の構造や特定の楽器のニュアンスなどを調整します。</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-cogs"></i>
+              <h3>3. 音楽を生成</h3>
+            </div>
+            <p>ACE-Stepモデルを実行します（アプリを介してローカルで実行するか、オンラインデモを使用します）。モデルはプロンプトを処理し、オリジナルの楽曲を生成します。</p>
+          </div>
+          
+          <div class="how-it-works-step">
+            <div class="step-icon-title">
+              <i class="fas fa-headphones-alt"></i>
+              <h3>4. 試聴と反復</h3>
+            </div>
+            <p>生成されたオーディオを再生します。プロンプトを調整し、再生成してさまざまな音楽のアイデアを探求します。プロジェクト用にオーディオファイルをダウンロードします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="installation" class="section section-installation">
+        <div class="container">
+            <h2 class="section-title">ACE-Stepのインストールと使用方法：クイックガイド</h2>
+            <div class="installation-flow">
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-laptop-code"></i> 1. 環境設定</h4>
+                    <ul>
+                        <li><strong>前提条件：</strong> Python 3.10、Conda（推奨）またはvenv、Git。</li>
+                        <li><strong>環境の作成とアクティベート：</strong>
+                            <div class="code-block-inline"><pre><code># Conda
+conda create -n ace_step python=3.10 -y
+conda activate ace_step</code></pre></div>
+                            <em>（異なるOSでのvenvの完全ガイドを参照）</em>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-download"></i> 2. インストール</h4>
+                    <ul>
+                        <li><strong>リポジトリのクローン：</strong> <code>git clone https://github.com/ace-step/ACE-Step.git && cd ACE-Step</code></li>
+                        <li><strong>PyTorchのインストール：</strong> システム固有のコマンドについては、<a href="https://pytorch.org/get-started/locally/" target="_blank">pytorch.org</a> をご覧ください。</li>
+                        <li><strong>要件のインストール：</strong> <code>pip install -r requirements.txt</code></li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-rocket"></i> 3. ACE-Stepの実行</h4>
+                    <ul>
+                        <li><strong>起動：</strong> <code>python app.py</code></li>
+                        <li><strong>UIへのアクセス：</strong> ブラウザで <code>http://127.0.0.1:7865</code> を開きます。</li>
+                        <li><em>（ポート、GPU、共有などの高度なコマンドライン引数が利用可能です）</em></li>
+                    </ul>
+                </div>
+
+                <div class="flow-step">
+                    <h4><i class="fas fa-tasks"></i> 4. インターフェースの使用（主な機能）</h4>
+                    <ul>
+                        <li><strong>Text2Music：</strong> テキストプロンプトと歌詞からオーディオを生成します。</li>
+                        <li><strong>リテイク：</strong> 以前の生成のバリエーションを作成します。</li>
+                        <li><strong>リペイント：</strong> オーディオトラックの一部を選択的に再生成します。</li>
+                        <li><strong>編集：</strong> タグまたは歌詞を変更します（メロディーを保持するオプションあり）。</li>
+                        <li><strong>延長：</strong> 既存のオーディオトラックを長くします。</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="technical" class="section section-paper">
+        <div class="container">
+            <h2 class="section-title">ACE-Step技術ハイライト</h2>
+            
+            <div class="technical-highlights-diagram-container">
+                <img src="images/application_map.png" alt="ACE-Step Application Map Diagram" class="technical-highlights-diagram-image">
+            </div>
+
+            <div class="technical-flow">
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-brain"></i> コアコンセプトとアーキテクチャ</h4>
+                    <ul>
+                        <li><strong>オープンソース基盤モデル：</strong> 「音楽のためのStable Diffusion」を目指します。</li>
+                        <li><strong>アーキテクチャ：</strong> Diffusionベースの生成、深層圧縮オートエンコーダ（DCAE）、および軽量線形トランスフォーマーを統合しています。</li>
+                        <li><strong>意味的整合：</strong> MERTとm-hubert（REPA）を使用してトレーニングを強化しています。</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-rocket"></i> 主要性能</h4>
+                    <ul>
+                        <li><strong>速度：</strong> NVIDIA A100で約4分の音楽を20秒で生成します。</li>
+                        <li><strong>品質：</strong> 優れた音楽的コヒーレンス、歌詞の整合性、およびきめ細かい音響ディテール。</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-sliders-h"></i> トレーニング不要な制御性</h4>
+                    <ul>
+                        <li><strong>バリエーション生成：</strong> 多様な出力のためにノイズミックスを調整します。</li>
+                        <li><strong>リペイント：</strong> マスク制約付きで特定のオーディオセクションを再生成します。</li>
+                        <li><strong>歌詞編集：</strong> flow-edit技術によりメロディー/ボーカルを保持しながら歌詞を修正します。</li>
+                    </ul>
+                </div>
+
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-puzzle-piece"></i> LoRaファインチューニングアプリケーション</h4>
+                    <ul>
+                        <li><strong>Lyric2Vocal：</strong> 歌詞から直接ボーカルサンプルを生成します。</li>
+                        <li><strong>Text2Samples：</strong> テキストから楽器ループとSFXを作成します。</li>
+                    </ul>
+                </div>
+                
+                <div class="flow-step tech-step">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 指摘されている制限事項</h4>
+                    <ul>
+                        <li>出力の不一致（シード/持続時間に敏感）。</li>
+                        <li>一部のスタイル特有の弱点。</li>
+                        <li>ボーカル合成の品質と制御の粒度は、継続的な改善が必要な領域です。</li>
+                    </ul>
+                </div>
+                 <div class="paper-links" style="text-align: center; margin-top: 20px;">
+                        <a href="https://github.com/ace-step/ACE-Step" class="btn secondary" target="_blank"><i class="fab fa-github"></i> GitHubリポジトリ</a>
+                        <a href="https://ace-step-ace-step.hf.space" class="btn primary" target="_blank"><i class="fas fa-globe"></i> オンラインデモ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/favicon.svg" alt="ACE-Step Logo">
+                    <h2>ACE-Step</h2>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h3>プロジェクト</h3>
+                        <ul>
+                            <li><a href="#overview">概要</a></li>
+                            <li><a href="#features">特徴</a></li>
+                            <li><a href="#demos">デモ</a></li>
+                            <li><a href="#installation">インストール</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h3>リソース</h3>
+                        <ul>
+                            <li><a href="https://github.com/ace-step/ACE-Step" target="_blank">GitHub</a></li>
+                            <li><a href="https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B" target="_blank">Hugging Faceモデル</a></li>
+                            <li><a href="https://ace-step.com" target="_blank">プロジェクトページ（例）</a></li> 
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ACE-Step. AI音楽生成モデル。</p>
+                <div class="footer-disclaimer-group" style="font-size: 0.85em; color: #6c757d; margin: 10px 0;">
+                  <p style="margin-bottom: 5px;">このウェブサイトはAI愛好家による独立したプロジェクトです。</p>
+                  <p style="margin-bottom: 5px;">ACE StudioまたはStepFunチームと公式に提携、承認、または関連しているものではありませんが、</p>
+                  <p>ACE-Stepモデルに関する情報を促進し提供することを目的としています。</p>
+                </div>
+                <div class="footer-lang-switch">
+                  <a href="index.html">EN</a> |
+                  <a href="de.html">DE</a> |
+                  <a href="es.html">ES</a> |
+                  <a href="fr.html">FR</a> |
+                  <a href="ja.html" class="active">JA</a> |
+                  <a href="kr.html">KR</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/seo-animations.js" defer></script>
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <script defer data-domain="acestep.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3T4GPS7ZK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-C3T4GPS7ZK');
+    </script>
+</body>
+</html>
