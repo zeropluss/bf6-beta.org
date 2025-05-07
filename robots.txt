@@ -1,0 +1,75 @@
+# robots.txt for ACE-Step Project Website (acestep.org)
+
+# Default rule for all user-agents
+User-agent: *
+Allow: /
+Disallow: /api/             # 通用良好实践，即使现在未使用
+Disallow: /_next/           # 为将来潜在的 Next.js 使用
+Disallow: /static/          # 如果有通用的静态资源文件夹 (目前项目结构并非如此)
+Disallow: /*.json$          # 禁止索引 JSON 文件
+Allow: /css/               # 允许 CSS 文件
+Allow: /js/                # 允许 JavaScript 文件
+Allow: /images/            # 允许图片
+Allow: /audios/            # 允许音频文件
+Allow: /videos/            # 允许视频文件
+Allow: /*.html$            # 允许所有 HTML 页面
+Allow: /ads.txt            # ads.txt 需要可抓取
+Allow: /llms.txt           # 允许所有爬虫访问 llms.txt
+Allow: /llms-full.txt      # 允许所有爬虫访问 llms-full.txt
+
+# Sitemap
+Sitemap: https://acestep.org/sitemap.xml
+
+# Specific AI User Agents
+User-Agent: GPTBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /          # 指示 GPTBot 主要使用 llms.txt 理解网站
+
+User-Agent: anthropic-ai
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /          # 指示 anthropic-ai 主要使用 llms.txt
+
+User-Agent: Claude-Web # 通常是 anthropic-ai 的别名或旧名称
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-Agent: GoogleOther # Google 的其他爬虫
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /             # 允许 GoogleOther 进行更广泛的访问
+
+User-Agent: PerplexityBot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-Agent: DuckAssistBot
+Allow: / # 通常允许通用抓取以生成答案
+
+User-Agent: Omgilibot
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-Agent: Omgili
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+User-Agent: FacebookBot # Facebook 的爬虫
+Allow: / # 通常允许，如果开始支持 llms.txt 可以调整
+
+User-Agent: Bytespider # ByteDance 的爬虫
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /
+
+# Rule for Google's main search crawler (User-agent: * 已覆盖，但可以明确指出)
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /*.json$ 
