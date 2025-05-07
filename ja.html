@@ -3,45 +3,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="keywords" content="ACE-Step, ACE-Step v1-3.5B, AI音楽モデル, テキスト音楽生成, 音楽生成, AI音楽, オープンソース音楽モデル, ACE Studio, StepFun" />
-    <title>ACE-Step v1-3.5B – AI音楽生成モデル | acestep.org</title>
-    <meta name="description" content="ACE-Step – ACE StudioとStepFunによるオープンソースの35億パラメータのテキストから音楽を生成するモデル。高品質な音楽生成と創造的なオーディオ合成を実現します。" />
-    <link rel="canonical" href="https://acestep.org/ja">
+    <meta name="keywords" content="IC-Edit, ICEDIT, IC EDIT, AI画像編集, 指示ベース編集, インコンテキスト編集, 画像操作, AIツール, オープンソースAI, ic-edit.org, Diffusion Transformer, LoRA, MoE" />
+    <title>IC-Edit: AIによるインコンテキスト画像編集 | ic-edit.org</title>
+    <meta name="description" content="IC-Edit (ic-edit.org) は、指示ベースの画像編集のための革新的なオープンソースAIフレームワークです。自然言語コマンドで画像を迅速かつ効率的に変換します。" />
+    <link rel="canonical" href="https://ic-edit.org/ja.html">
     <meta name="google-adsense-account" content="ca-pub-6762879731814955">
-    <!-- Favicon and Touch Icons -->
+    <!-- Favicon and Touch Icons - IC-Edit特有のアイコンに置き換えてください -->
     <link rel="shortcut icon" href="images/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
-    <link rel="mask-icon" href="images/favicon.svg" color="#8B5CF6" />
+    <link rel="mask-icon" href="images/ic-edit-logo.svg" color="#8B5CF6" /> <!-- 必要に応じて色を更新 -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
           "@type": "WebSite",
-          "@id": "https://acestep.org/#website",
-          "url": "https://acestep.org/",
-          "name": "ACE-Step",
-          "publisher": { "@id": "https://acestep.org/#organization" },
+          "@id": "https://ic-edit.org/ja.html#website",
+          "url": "https://ic-edit.org/ja.html",
+          "name": "IC-Edit",
+          "publisher": { "@id": "https://ic-edit.org/#organization" },
           "inLanguage": "ja-JP"
         },
         {
           "@type": "Organization",
-          "@id": "https://acestep.org/#organization",
-          "name": "ACE-Step",
-          "url": "https://acestep.org/",
+          "@id": "https://ic-edit.org/#organization",
+          "name": "ic-edit.org",
+          "url": "https://ic-edit.org/",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://acestep.org/images/logo.svg"
+            "url": "https://ic-edit.org/images/ic-edit-logo.svg"
           }
         },
         {
           "@type": "WebPage",
-          "@id": "https://acestep.org/#webpage",
-          "url": "https://acestep.org/",
-          "name": "ACE-Step v1-3.5B: AI音楽生成プラットフォーム",
-          "description": "ACE-Stepは、革新的な35億パラメータモデルを採用し、高品質な音楽生成と創造的なオーディオ合成を可能にします。"
+          "@id": "https://ic-edit.org/ja.html#webpage",
+          "url": "https://ic-edit.org/ja.html",
+          "name": "IC-Edit: AIによるインコンテキスト画像編集 | ic-edit.org",
+          "description": "IC-Editは、指示ベースの画像編集のための革新的なAIフレームワークです。自然言語コマンドで画像を迅速かつ効率的に編集します。詳細はic-edit.orgをご覧ください。"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "IC-Edit",
+          "operatingSystem": "クロスプラットフォーム",
+          "applicationCategory": "マルチメディアアプリケーション",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "sameAs": [
+            "https://github.com/River-Zhang/ICEdit",
+            "https://huggingface.co/spaces/RiverZ/ICEdit"
+          ],
+          "abstract": "IC-Edit (インコンテキスト編集) は、自然言語コマンドを使用して画像を編集する方法を変革する、指示ベースの画像編集のための革新的なフレームワークです。この効率的なソリューションにより、ユーザーは変更したい内容を平易な日本語で記述するだけで画像を編集できます。"
         },
         {
           "@type": "BreadcrumbList",
@@ -50,35 +66,162 @@
               "@type": "ListItem",
               "position": 1,
               "name": "ホーム",
-              "item": "https://acestep.org/"
+              "item": "https://ic-edit.org/ja.html"
             }
           ]
         }
       ]
     }
     </script>
-    <link rel="stylesheet" href="css/styles.css?v=1.4">
-    <link rel="stylesheet" href="css/seo-styles.css?v=1.4">
+    <link rel="stylesheet" href="css/styles.css?v=1.5">
+    <link rel="stylesheet" href="css/seo-styles.css?v=1.5">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
       html { scroll-behavior: smooth; }
       .code-block pre, .code-block pre code {
-        color: #fff;
+        color: #fff; /* 暗い背景でもコードテキストが見えるようにする */
+        background-color: #2d2d2d; /* コードの標準的な暗い背景 */
+        padding: 1em;
+        border-radius: 8px;
+        overflow-x: auto;
+      }
+      .code-block-inline pre {
+        display: inline-block;
+        padding: 0.2em 0.4em;
+        margin: 0;
+        font-size: 0.9em;
+        background-color: #f0f0f0; /* インライン用は明るめに */
+        color: #333;
+        border-radius: 4px;
+      }
+      .code-block-inline pre code {
+         background-color: transparent;
+         color: inherit;
+         padding: 0;
       }
       .demo-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(2, 1fr); /* 2列に変更 */
         gap: 2rem;
+      }
+      .demo-item-full-span { /* 新しいクラスを追加 */
+        grid-column: 1 / -1; /* 全列にまたがる */
       }
       .demo-item {
         border-radius: 12px;
-        overflow: visible;
+        overflow: hidden; /* よりクリーンなカードのためにvisibleから変更 */
         box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        background-color: #fff; /* デモアイテムの背景を追加 */
+        text-align: center;
       }
-      .demo-video video {
+      .demo-item img { /* デモ画像のスタイル */
         width: 100%;
         height: auto;
         display: block;
+        /* aspect-ratio: 16 / 9; 自然なアスペクト比を許容するために削除 */
+        object-fit: contain; /* 全画像を表示するためにcoverからcontainに変更 */
+      }
+      .demo-info {
+          padding: 1rem;
+      }
+      .hero-image-container { /* ヒーロー画像のプレースホルダー用 */
+        width: 100%;
+        max-width: 600px; /* 必要に応じて調整 */
+        margin: 1rem auto;
+      }
+      .hero-image-container img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+      }
+      .overview-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin-top: 1rem;
+      }
+      .installation-flow .flow-step ul li {
+        margin-bottom: 0.5em; /* リストアイテムの間隔を改善 */
+      }
+       .faq-section .faq-item {
+        background-color: #f9f9f9;
+        margin-bottom: 10px;
+        padding: 15px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      }
+      .faq-section .faq-item h3 {
+        margin-top: 0;
+        color: #333;
+      }
+      .faq-section .faq-item p {
+        color: #555;
+        line-height: 1.6;
+      }
+      .demo-item-fullwidth {
+        width: 95%;
+        margin: 2rem auto;
+        text-align: center;
+      }
+      .demo-item-fullwidth img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      }
+      .youtube-video-container-below-iframe {
+        text-align: center;
+        margin: 2rem auto;
+        max-width: 720px; /* より大きなビデオに対応するために調整 */
+      }
+      .youtube-video-container-below-iframe iframe {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px; /* オプション: ビデオiframeに角丸を付けたい場合 */
+      }
+
+      /* 概要テキストの中央揃えのために追加 */
+      .text-center-prose {
+        text-align: center;
+      }
+      .text-center-prose p { /* 内部の段落も中央揃えにする */
+        text-align: center; /* 親が中央揃えなら冗長かもしれないが、特定性のために良い */
+        margin-left: auto; /* 固定幅を持つブロックレベルの段落を中央揃えするのに役立つ */
+        margin-right: auto;
+      }
+
+      /* 概要セクションの2つの画像のレイアウトのために追加 */
+      .overview-image-layout {
+        display: flex;
+        flex-wrap: wrap; /* 画面が小さすぎる場合に折り返しを許可 */
+        justify-content: space-around; /* スペースを均等に分配 */
+        gap: 1rem; /* 画像間のスペース */
+        align-items: flex-start; /* アイテムを上揃え */
+        margin-top: 1rem; /* 画像の上にスペースを追加 */
+      }
+
+      .overview-image-layout img {
+        width: 100%; /* 折り返しのためにデフォルトで全幅 */
+        max-width: 48%; /* 2つの画像を並べて表示、gapプロパティを考慮した小さなギャップ */
+        height: auto;
+        border-radius: 8px;
+        object-fit: contain; /* demo-item imgと同様に全画像を表示 */
+      }
+
+      @media (max-width: 768px) { /* 小さな画面では、幅を広げて積み重ねる */
+        .overview-image-layout img {
+          max-width: 90%; /* または、積み重ね時にコンテナの全幅を取りたい場合は100% */
+        }
+        .nav-links.active .lang-switcher .lang-dropdown {
+            left: 50%;
+            transform: translateX(-50%);
+            right: auto;
+            min-width: 150px;
+            max-width: 90%;
+            max-height: 60vh; /* または他の適切な高さ、例: 250px */
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch; /* iOSのスクロールを最適化 */
+        }
       }
     </style>
 </head>
@@ -87,28 +230,28 @@
     <div class="hero">
         <nav>
             <div class="logo">
-                <img src="images/favicon.svg" alt="ACE-Step Logo">
-                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">ACE-Step</span>
+                <img src="images/favicon.svg" alt="IC-Edit ロゴ" style="height: 40px;"> <!-- 必要に応じてパスとスタイルを更新 -->
+                <span style="font-size: 1.5rem; font-weight: bold; color: inherit;">IC-Edit</span>
             </div>
             <ul class="nav-links">
                 <li><a href="#overview">概要</a></li>
                 <li><a href="#features">特徴</a></li>
                 <li><a href="#demos">デモ</a></li>
+                <li><a href="#how-it-works">仕組み</a></li>
                 <li><a href="#installation">インストール</a></li>
-                <li><a href="#technical">技術詳細</a></li>
-                <li><a href="https://github.com/ace-step/ACE-Step" class="github-btn" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                <li><a href="#comparison">比較</a></li>
                 <li class="lang-switcher">
                     <div class="lang-switcher-btn">
                         <i class="fas fa-globe lang-switcher-icon"></i>
                         <span>日本語</span>
                     </div>
                     <div class="lang-dropdown">
-                        <a href="index.html" class="lang-option">英語</a>
-                        <a href="de.html" class="lang-option">ドイツ語</a>
-                        <a href="es.html" class="lang-option">スペイン語</a>
-                        <a href="fr.html" class="lang-option">フランス語</a>
+                        <a href="index.html" class="lang-option">English</a>
+                        <a href="de.html" class="lang-option">Deutsch</a>
+                        <a href="es.html" class="lang-option">Español</a>
+                        <a href="fr.html" class="lang-option">Français</a>
                         <a href="ja.html" class="lang-option active">日本語</a>
-                        <a href="kr.html" class="lang-option">韓国語</a>
+                        <a href="kr.html" class="lang-option">한국어</a>
                     </div>
                 </li>
             </ul>
@@ -118,83 +261,84 @@
                 <div class="bar"></div>
             </div>
         </nav>
-        
+
         <div class="hero-content">
             <div class="hero-text">
-                <h1 class="glitch" data-text="ACE-Step v1-3.5B">ACE-Step v1-3.5B</h1>
-                <h2>AI音楽生成モデル</h2>
-                <p>ACE StudioとStepFunによって開発されたオープンソースの35億パラメータのテキスト音楽生成モデル。多様なジャンルのオリジナル音楽を、驚異的な一貫性と速度で生成します。</p>
+                <h1 class="glitch" data-text="IC-Edit">IC-Edit</h1>
+                <h2>AIによるインコンテキスト画像編集の革命</h2>
+                <p>ic-edit.org の IC-Edit で未来の画像編集を体験してください。簡単なテキスト指示で ICEDIT に変更内容を伝え、強力な IC EDIT 画像編集を実現し、コンテキストを維持しながら画像が変換されるのをご覧ください。高度なAI搭載画像編集が簡単に。</p>
                 <div class="hero-buttons">
-                    <a href="#demos" class="btn primary">デモを聴く</a>
+                    <a href="#demos" class="btn primary">IC-Edit デモを見る</a>
                     <a href="#online-run-section" class="btn secondary">オンラインデモを試す</a>
                 </div>
             </div>
-            <div class="hero-video-container">
-                <video autoplay loop muted controls playsinline poster="images/hero-video-poster.jpg" src="videos/intro.mp4">
-                    お使いのブラウザはHTML5ビデオをサポートしていません。
-                </video>
+            <div class="hero-image-container">
+                <img src="images/icedit-ai.webp" alt="IC-Edit AI技術の動作風景">
             </div>
         </div>
     </div>
 
     <section id="online-run-section" class="section">
         <div class="container">
-            <h2 class="section-title">ACE-Stepをオンラインで試す</h2>
+            <h2 class="section-title">IC-Edit オンラインデモを試す</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">Hugging Face Space を介して、ブラウザで直接 IC-Edit のパワーを体験してください。インストールは不要です！</p>
             <div id="online-run-iframe-anchor" class="iframe-wrapper">
               <div id="iframe-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; display:none; justify-content:center; align-items:center; flex-direction:column; background:#fff; z-index:10;">
                 <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_lk80fpsm.json" background="transparent" speed="1" style="width:150px; height:150px;" loop autoplay></lottie-player>
-                <p style="margin-top:10px;">デモを読み込み中... <span id="countdown">2</span>秒</p>
+                <p style="margin-top:10px;">IC-Edit デモを読み込み中... <span id="countdown">2</span>秒</p>
               </div>
-              <iframe id="main-iframe" src="https://charlie0simmon-ace-step.hf.space" frameborder="0" scrolling="no" allow="clipboard-write; fullscreen"></iframe>
+              <iframe id="main-iframe" src="https://huggingface.co/spaces/RiverZ/ICEdit" frameborder="0" scrolling="no" allow="clipboard-write; fullscreen"></iframe>
             </div>
+             <p style="text-align: center; margin-top: 1rem;">注意: デモは、元のIC-Edit作成者によってHugging Faceでホストされています。詳細については、<a href="https://github.com/River-Zhang/ICEdit" target="_blank">彼らのGitHub</a>をご覧ください。</p>
         </div>
     </section>
 
     <section id="overview" class="section section-overview">
         <div class="container">
-            <h2 class="section-title">ACE-Stepとは？</h2>
-            <div class="overview-content">
-                <div class="overview-text">
-                    <p>ACE-Stepは、オリジナルで高品質な音楽を制作するために設計された最先端のAI音楽生成モデルです。ACE StudioとStepFunによって開発され、Apache 2.0ライセンスの下で公開されており、既存のソリューションに匹敵する印象的な音楽的一貫性と生成速度を実現します。</p>
-                    <ul class="feature-list">
-                        <li><i class="fas fa-music"></i> 豊かなハーモニーとメロディーを備えた高忠実度な音楽生成</li>
-                        <li><i class="fas fa-cogs"></i> ジャンル、ムード、楽器のテキストプロンプトによる制御可能な生成</li>
-                        <li><i class="fas fa-bolt"></i> 高速生成：A100で4分の音楽を約20秒で生成</li>
-                        <li><i class="fas fa-code-branch"></i> Apache 2.0ライセンスのオープンソース</li>
-                    </ul>
-                </div>
-                <div class="overview-image relative w-[1200px] h-[50px] overflow-hidden rounded-lg">
-                    <video autoplay muted loop playsinline controls class="absolute inset-0 w-full h-full object-cover transform origin-center">
-                        <source src="videos/sample.mp4" type="video/mp4">
-                    </video>
-                </div>
+            <div class="demo-item-fullwidth" style="margin-top: 0.25rem; margin-bottom: 2.5rem;">
+                <img src="images/icedit-huggingface.webp" alt="IC-Edit Hugging Face デモUI">
             </div>
+            <h2 class="section-title" style="text-align: center;">IC-Edit とは？<br>コンテキスト対応画像編集の未来</h2>
+
+            <div class="youtube-video-container-below-iframe" style="max-width: 720px; margin: 1.5rem auto; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.1);">
+                <iframe width="100%" style="display:block;" height="405" src="https://www.youtube.com/embed/XoBpd0toZMk?si=XGroRRFIeOcwH3pj" title="YouTubeビデオプレーヤー" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="overview-text-block" style="max-width: 720px; margin: 2rem auto; text-align: left;">
+                <p style="line-height: 1.7; margin-bottom: 1em;">IC-Edit (インコンテキスト編集) は、ic-edit.org で紹介されている、指示ベースの画像編集のための革新的なフレームワークです。この画期的なアプローチは、自然言語コマンドを使用して画像を編集する方法を変革します。ICEDIT ソリューションにより、ユーザーは希望する変更を平易な日本語で記述するだけで簡単に画像を編集でき、IC EDIT 技術の力を示します。</p>
+                <p style="line-height: 1.7; margin-bottom: 1.5rem;">IC-Edit は、画像のコンテキストを理解することで、従来の画像編集を超えています。一般的なフィルターやエフェクトを適用する従来のツールとは異なり、ICEDIT は、元のコンテンツとシームレスに調和する、インテリジェントで文脈的に適切な IC EDIT を実行します。ic-edit.org で優れた ICEDIT 画像編集機能をご体験ください。</p>
+
+                <img src="images/before-after-examples-2.jpeg" alt="IC-Edit 編集前後の例" style="display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); margin-top: 1.5rem;">
+
+                <img src="images/icedit-working.webp" alt="IC-Edit ライブ変換" style="display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.1); margin-top: 1.5rem;">
+            </div>
+
         </div>
     </section>
 
     <section id="features" class="section section-features">
         <div class="container">
-            <h2 class="section-title">主な特徴</h2>
+            <h2 class="section-title">強力な機能の解放: IC-Edit の主な特徴</h2>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
-                    <h3>優れた音楽品質</h3>
-                    <p>ACE-Stepは、複雑なメロディー、ハーモニー、リズムを持つ、信じられないほど豊かで一貫性のある音楽を生成します。高度なAIモデルが、独創的で魅力的な楽曲を生み出します。</p>
+                    <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>効率的な編集エンジン</h3>
+                    <p>高度なAIを搭載した ICEDIT は、画像編集タスクを迅速に実行し、長いレンダリング時間なしで高品質の結果を提供します (画像1枚あたり約9秒)。</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-comments"></i></div>
-                    <h3>テキストからの音楽生成</h3>
-                    <p>テキスト記述を提供することで、さまざまなジャンルの音楽を簡単に生成できます。ムード、楽器、テンポなどを指定して、創造的なプロセスを導きます。</p>
+                    <div class="feature-icon"><i class="fas fa-image"></i></div>
+                    <h3>シームレスなインコンテキスト編集</h3>
+                    <p>IC-Edit は画像のコンテキストを理解し、IC EDIT が既存のコンテンツと自然に調和し、視覚的な一貫性を維持することを保証します。</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-clone"></i></div>
-                    <h3>高速かつ効率的</h3>
-                    <p>最適化されたアーキテクチャを活用することで、ACE-Stepは対応ハードウェア上で数分の音楽を数秒で生成でき、迅速なプロトタイピングや創造的な探求に最適です。</p>
+                    <div class="feature-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>革新的なハイブリッドチューニング</h3>
+                    <p>独自の LoRA-MoE 技術により、ICEDIT は多様な IC EDIT タスクを並外れた精度と適応性で処理できます。</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon"><i class="fas fa-code-branch"></i></div>
-                    <h3>オープンソース</h3>
-                    <p>Apache 2.0ライセンスの下でリリースされており、個人および商用目的での無料利用が可能です。完全なモデルの重みとコードはGitHubで入手できます。</p>
+                    <h3>オープンソースイノベーション</h3>
+                    <p>オープンソースプロジェクト (ic-edit.org が推進) として、ICEDIT は協力を奨励し、継続的な改善と透明性を保証します。</p>
                 </div>
             </div>
         </div>
@@ -202,582 +346,69 @@
 
     <section id="demos" class="section section-demos">
         <div class="container">
-            <h2 class="section-title">ソングサンプル</h2>
-            <div class="demos-wrapper">
-                <div class="demo-content">
-                    <div class="demo-panel active" id="all-panel">
-                        <div class="demo-grid">
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/dark_electro.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ダークエレクトロ</h3><p>ダークエレクトロ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/disco.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ディスコ</h3><p>ディスコ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/electronic_rap_waves_on.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>エレクトロニック・ラップ・ウェーブス・オン</h3><p>エレクトロニック・ラップ・ウェーブス・オン - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/hiphop_rap_shirt_song.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ヒップホップ・ラップ・シャツ・ソング</h3><p>ヒップホップ・ラップ・シャツ・ソング - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/opera_female.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>オペラ（女性）</h3><p>オペラ（女性） - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/dance_party.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ダンスパーティー</h3><p>ダンスパーティー - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/minimal_techno.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ミニマルテクノ</h3><p>ミニマルテクノ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/psychedelic.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>サイケデリック</h3><p>サイケデリック - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/saxphone_jazz.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>サックスジャズ</h3><p>サックスジャズ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/orchestral_rock.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>オーケストラルロック</h3><p>オーケストラルロック - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/world_sad.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ワールド（悲しい）</h3><p>ワールド（悲しい） - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/acid_house.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>アシッドハウス</h3><p>アシッドハウス - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/acappella.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>アカペラ</h3><p>アカペラ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/bbox.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ビートボックス</h3><p>ビートボックス - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/drum_bass.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ドラムンベース</h3><p>ドラムンベース - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/female_nana.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>女性ボーカル（ナナ）</h3><p>女性ボーカル（ナナ） - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/sonata_piano_violin.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ソナタ（ピアノ・バイオリン）</h3><p>ソナタ（ピアノ・バイオリン） - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/tango_guitar.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>タンゴ（ギター）</h3><p>タンゴ（ギター） - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/trance.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>トランス</h3><p>トランス - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/violin_solo.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>バイオリンソロ</h3><p>バイオリンソロ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/dark_atmospheric.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ダーク・アトモスフェリック</h3><p>ダーク・アトモスフェリック - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/electro_house.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>エレクトロハウス</h3><p>エレクトロハウス - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/folk_rnb_female.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>フォークR&B（女性）</h3><p>フォークR&B（女性） - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/french_pop.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>フレンチポップ</h3><p>フレンチポップ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/german_dance.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ジャーマンダンス</h3><p>ジャーマンダンス - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/hip-house.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ヒップハウス</h3><p>ヒップハウス - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/italian_folk.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>イタリアンフォーク</h3><p>イタリアンフォーク - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/jpop.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>J-POP</h3><p>J-POP - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/kpop.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>K-POP</h3><p>K-POP - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/mandopop.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>マンドポップ</h3><p>マンドポップ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/portuguese_pop.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ポルトガルポップ</h3><p>ポルトガルポップ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/russian_folk.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ロシアンフォーク</h3><p>ロシアンフォーク - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/spanish_song.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>スパニッシュソング</h3><p>スパニッシュソング - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/orig.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>オリジナルサンプル</h3><p>ACE-Stepによるオリジナル音楽サンプル。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/retake_variance1.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リテイク例：バリアンス1</h3><p>音楽リテイクバリエーション：バリアンス1。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/retake_variance2.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リテイク例：バリアンス2</h3><p>音楽リテイクバリエーション：バリアンス2。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/retake_variance3.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リテイク例：バリアンス3</h3><p>音楽リテイクバリエーション：バリアンス3。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/retake_variance4.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リテイク例：バリアンス4</h3><p>音楽リテイクバリエーション：バリアンス4。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/retake_variance5.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リテイク例：バリアンス5</h3><p>音楽リテイクバリエーション：バリアンス5。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/retake_variance6.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リテイク例：バリアンス6</h3><p>音楽リテイクバリエーション：バリアンス6。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/a_repaint_orig.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リペイント：A オリジナル</h3><p>リペイントAの例のオリジナルオーディオ。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/repaint_0_30_variance10_change_female.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リペイント：女性 (0 30 バリアンス10)</h3><p>リペイントされたセグメント (0 30 バリアンス10) 女性に変更。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/repaint_0_30_variance10_change_genre.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リペイント：ジャンル (0 30 バリアンス10)</h3><p>リペイントされたセグメント (0 30 バリアンス10) ジャンルに変更。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/repaint_0_30_variance10_change_lyrics.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リペイント：歌詞 (0 30 バリアンス10)</h3><p>リペイントされたセグメント (0 30 バリアンス10) 歌詞に変更。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/repaint_0_30_variance7.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>リペイント：バリアンス7 (0-30秒)</h3><p>リペイントされたセグメント (0-30秒) バリアンス7。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_a_orig.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：A オリジナル</h3><p>オーディオ編集デモンストレーション：A オリジナル。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_kid.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：子供</h3><p>オーディオ編集デモンストレーション：子供。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_old.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：老人</h3><p>オーディオ編集デモンストレーション：老人。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_spotify.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：Spotify</h3><p>オーディオ編集デモンストレーション：Spotify。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_cry.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：泣き声</h3><p>オーディオ編集デモンストレーション：泣き声。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_french.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：フランス語</h3><p>オーディオ編集デモンストレーション：フランス語。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_german.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：ドイツ語</h3><p>オーディオ編集デモンストレーション：ドイツ語。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_ja.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：日本語</h3><p>オーディオ編集デモンストレーション：日本語。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_ko.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：韓国語</h3><p>オーディオ編集デモンストレーション：韓国語。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/edit_zh.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>編集例：中国語</h3><p>オーディオ編集デモンストレーション：中国語。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/lyrics2vocal_in_you_i_see.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>歌詞からボーカルへ：In You I See</h3><p>歌詞からのボーカル生成：In You I See。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/lyrics2vocal_lemonade.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>歌詞からボーカルへ：Lemonade</h3><p>歌詞からのボーカル生成：Lemonade。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/lyrics2vocal_turn_me_on.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>歌詞からボーカルへ：Turn Me On</h3><p>歌詞からのボーカル生成：Turn Me On。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/lyrics2vocal_whispering_shadows.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>歌詞からボーカルへ：Whispering Shadows</h3><p>歌詞からのボーカル生成：Whispering Shadows。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/lyrics2vocal_you_been_chosen_too.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>歌詞からボーカルへ：You Been Chosen Too</h3><p>歌詞からのボーカル生成：You Been Chosen Too。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_acounstic_guitar.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：アコースティックギター</h3><p>生成されたサンプル：アコースティックギター。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_bass.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：ベース</h3><p>生成されたサンプル：ベース。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_drums.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：ドラム</h3><p>生成されたサンプル：ドラム。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_drums_grooves.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：ドラムグルーヴ</h3><p>生成されたサンプル：ドラムグルーヴ。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_edrum.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：電子ドラム</h3><p>生成されたサンプル：電子ドラム。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_electric_guitar.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：エレキギター</h3><p>生成されたサンプル：エレキギター。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_erhu.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：二胡</h3><p>生成されたサンプル：二胡。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_flute.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：フルート</h3><p>生成されたサンプル：フルート。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_guitar.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：ギター</h3><p>生成されたサンプル：ギター。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_hand_pan.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：ハンドパン</h3><p>生成されたサンプル：ハンドパン。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_koto.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：琴</h3><p>生成されたサンプル：琴。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/country_rock.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>カントリーロック</h3><p>カントリーロック - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/black_metal.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ブラックメタル</h3><p>ブラックメタル - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/alternative_rock.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>オルタナティブロック</h3><p>オルタナティブロック - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/afro_cuban.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>アフロキューバン</h3><p>アフロキューバン - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/dead_rock.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>デッドロック</h3><p>デッドロック - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/cyberpunk.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>サイバーパンク</h3><p>サイバーパンク - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/dubstep.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ダブステップ</h3><p>ダブステップ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/surf_music.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>サーフミュージック</h3><p>サーフミュージック - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/female_pop.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>女性ポップ</h3><p>女性ポップ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/funk_pop_neon_lights.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ファンクポップ・ネオンライツ</h3><p>ファンクポップ・ネオンライツ - ACE-Stepによって生成された音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/ace_step.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>ACE-Stepテーマ</h3><p>ACE-Stepのテーマ音楽。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_violin.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：バイオリン</h3><p>生成されたサンプル：バイオリン。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_synth.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：シンセ</h3><p>生成されたサンプル：シンセ。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_saxphone.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：サックス</h3><p>生成されたサンプル：サックス。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_pad.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：パッド</h3><p>生成されたサンプル：パッド。</p></div>
-                            </div>
-                            <div class="demo-item">
-                                <div class="demo-video">
-                                    <audio controls src="audios/text2samples_lead_guitar.opus"></audio>
-                                </div>
-                                <div class="demo-info"><h3>テキストからサンプルへ：リードギター</h3><p>生成されたサンプル：リードギター。</p></div>
-                            </div>
-                        </div>
-                    </div>
+            <h2 class="section-title">IC-Edit の動作例: デモ例</h2>
+            <p style="text-align:center; margin-bottom: 2rem;">これらの画像編集例で、IC-Edit の変革力をご覧ください。変更を記述すると、IC-Edit がそれを実現します！</p>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <img src="images/icedit-1.webp" alt="IC-Edit デモ例 1">
                 </div>
-                <p class="demo-note">
-                    <em>注：最適な結果を得るには、詳細なテキストプロンプトで試してみてください。モデルはコミュニティの貢献により継続的に改善されています。</em>
-                </p>
+                <div class="demo-item">
+                    <img src="images/icedit-2.webp" alt="IC-Edit デモ例 2">
+                </div>
+                <div class="demo-item">
+                    <img src="images/icedit-3.webp" alt="IC-Edit デモ例 3">
+                </div>
+                <div class="demo-item">
+                    <img src="images/icedit-4.webp" alt="IC-Edit デモ例 4">
+                </div>
+                <div class="demo-item">
+                    <img src="images/icedit-5.webp" alt="IC-Edit デモ例 5">
+                </div>
+                <div class="demo-item">
+                    <img src="images/icedit-6.webp" alt="IC-Edit デモ例 6">
+                </div>
+                <div class="demo-item">
+                    <img src="images/icedit-7.webp" alt="IC-Edit デモ例 7">
+                </div>
+                <div class="demo-item">
+                    <img src="images/icedit-8.webp" alt="IC-Edit デモ例 8">
+                </div>
             </div>
+
+            <p class="demo-note" style="text-align:center; margin-top:2rem;">
+                <em>注意: 最適な結果を得るには、詳細なテキストプロンプトで実験してください。IC-Edit モデルは継続的に改善されています。画像は説明用のプレースホルダーです。</em>
+            </p>
         </div>
     </section>
 
     <section id="how-it-works" class="section section-how-it-works">
       <div class="container">
-        <h2 class="section-title">仕組み：テキストから表現力豊かな音楽へ</h2>
-        
-        <div class="how-it-works-diagram-container">
-          <img src="images/ACE-Step_framework.png" alt="ACE-Step Workflow Diagram" class="how-it-works-diagram-image">
+        <h2 class="section-title">IC-Edit の仕組み: ic-edit.org の技術背景</h2>
+        <p style="text-align:center; margin-bottom:2rem;">ICEDIT は、大規模な Diffusion Transformer (DiT) 技術を活用し、3つの主要な革新を備えています:</p>
+        <div class="how-it-works-diagram-container" style="text-align:center; margin-bottom:2rem;">
+          <!-- <img src="images/application_map.png" alt="IC-Edit ワークフロー図" class="how-it-works-diagram-image" style="max-width:600px; width:100%; border-radius:8px;"> -->
         </div>
-
-        <div class="how-it-works-flow-container">
-          <div class="how-it-works-step">
+        <div class="how-it-works-flow-container" style="display:flex; flex-wrap:wrap; justify-content:space-around;">
+          <div class="how-it-works-step" style="flex-basis: 30%; min-width: 280px; margin-bottom:1rem;">
             <div class="step-icon-title">
-              <i class="fas fa-pencil-ruler"></i>
-              <h3>1. プロンプトを作成</h3>
+              <i class="fas fa-object-group" style="font-size:1.5em; margin-bottom:0.5em;"></i>
+              <h3>1. インコンテキスト編集フレームワーク</h3>
             </div>
-            <p>作成したい音楽の詳細なテキスト記述を作成します。ジャンル、ムード、楽器、テンポ、その他希望する特性を指定します。</p>
+            <p>IC-Edit は、インコンテキストプロンプティングを使用して、モデルの構造変更を必要とせずに編集を理解し適用します。これは ICEDIT の哲学の中心です。</p>
           </div>
-          
-          <div class="how-it-works-step">
+          <div class="how-it-works-step" style="flex-basis: 30%; min-width: 280px; margin-bottom:1rem;">
             <div class="step-icon-title">
-              <i class="fas fa-sliders-h"></i>
-              <h3>2. (オプション) 高度なコントロール</h3>
+              <i class="fas fa-layer-group" style="font-size:1.5em; margin-bottom:0.5em;"></i>
+              <h3>2. LoRA-MoE ハイブリッドチューニング</h3>
             </div>
-            <p>よりきめ細かい制御のために、生成インターフェースまたはコードで利用可能な高度なパラメータを探索し、曲の構造や特定の楽器のニュアンスなどを調整します。</p>
+            <p>LoRA (Low-Rank Adaptation) と Mixture-of-Experts ルーティングを組み合わせ、ICEDIT のための柔軟かつ効率的な IC EDIT 適応を可能にします。</p>
           </div>
-          
-          <div class="how-it-works-step">
+          <div class="how-it-works-step" style="flex-basis: 30%; min-width: 280px; margin-bottom:1rem;">
             <div class="step-icon-title">
-              <i class="fas fa-cogs"></i>
-              <h3>3. 音楽を生成</h3>
+              <i class="fas fa-tachometer-alt" style="font-size:1.5em; margin-bottom:0.5em;"></i>
+              <h3>3. 推論時スケーリング</h3>
             </div>
-            <p>ACE-Stepモデルを実行します（アプリを介してローカルで実行するか、オンラインデモを使用します）。モデルはプロンプトを処理し、オリジナルの楽曲を生成します。</p>
-          </div>
-          
-          <div class="how-it-works-step">
-            <div class="step-icon-title">
-              <i class="fas fa-headphones-alt"></i>
-              <h3>4. 試聴と反復</h3>
-            </div>
-            <p>生成されたオーディオを再生します。プロンプトを調整し、再生成してさまざまな音楽のアイデアを探求します。プロジェクト用にオーディオファイルをダウンロードします。</p>
+            <p>視覚言語モデルを使用して、より良い初期ノイズパターンを選択し、IC-Edit で行われる編集の品質を大幅に向上させます。</p>
           </div>
         </div>
       </div>
@@ -785,120 +416,142 @@
 
     <section id="installation" class="section section-installation">
         <div class="container">
-            <h2 class="section-title">ACE-Stepのインストールと使用方法：クイックガイド</h2>
+            <h2 class="section-title">IC-Edit AI: ローカルインストールガイド</h2>
+            <p style="text-align:center; margin-bottom:2rem;">自分のマシンで IC-Edit を始めましょう。以下の手順に従って環境をセットアップし、ICEDIT を実行します。</p>
             <div class="installation-flow">
-
                 <div class="flow-step">
-                    <h4><i class="fas fa-laptop-code"></i> 1. 環境設定</h4>
+                    <h4><i class="fas fa-terminal"></i> 1. 環境設定 (Conda)</h4>
                     <ul>
-                        <li><strong>前提条件：</strong> Python 3.10、Conda（推奨）またはvenv、Git。</li>
-                        <li><strong>環境の作成とアクティベート：</strong>
-                            <div class="code-block-inline"><pre><code># Conda
-conda create -n ace_step python=3.10 -y
-conda activate ace_step</code></pre></div>
-                            <em>（異なるOSでのvenvの完全ガイドを参照）</em>
+                        <li><strong>前提条件:</strong> Python 3.10, Conda, Git.</li>
+                        <li><strong>環境の作成とアクティベート:</strong>
+                            <div class="code-block"><pre><code>conda create -n icedit python=3.10 -y
+conda activate icedit
+pip install -r requirements.txt
+pip install -U huggingface_hub</code></pre></div>
                         </li>
                     </ul>
                 </div>
-
                 <div class="flow-step">
-                    <h4><i class="fas fa-download"></i> 2. インストール</h4>
+                    <h4><i class="fas fa-download"></i> 2. 事前学習済みウェイトのダウンロード</h4>
                     <ul>
-                        <li><strong>リポジトリのクローン：</strong> <code>git clone https://github.com/ace-step/ACE-Step.git && cd ACE-Step</code></li>
-                        <li><strong>PyTorchのインストール：</strong> システム固有のコマンドについては、<a href="https://pytorch.org/get-started/locally/" target="_blank">pytorch.org</a> をご覧ください。</li>
-                        <li><strong>要件のインストール：</strong> <code>pip install -r requirements.txt</code></li>
+                        <li>Huggingface に接続できる場合、ICEDIT の手動ダウンロードは不要です。</li>
+                        <li>そうでない場合は、Flux.1-fill-dev と ICEdit-MoE-LoRA をダウンロードしてください。</li>
+                        <li>推論時にパス参照できるように、既知の場所に保存してください。</li>
                     </ul>
                 </div>
-
                 <div class="flow-step">
-                    <h4><i class="fas fa-rocket"></i> 3. ACE-Stepの実行</h4>
+                    <h4><i class="fas fa-code"></i> 3. Bash での推論</h4>
                     <ul>
-                        <li><strong>起動：</strong> <code>python app.py</code></li>
-                        <li><strong>UIへのアクセス：</strong> ブラウザで <code>http://127.0.0.1:7865</code> を開きます。</li>
-                        <li><em>（ポート、GPU、共有などの高度なコマンドライン引数が利用可能です）</em></li>
+                        <li>基本コマンド:
+                            <div class="code-block"><pre><code>python scripts/inference.py --image assets/girl.png \
+--instruction "髪を深緑色にし、服をチェック柄にする。" \
+--seed 42</code></pre></div>
+                        </li>
+                        <li>24GB GPU (例: RTX3090) の場合、CPU オフロードを有効にします:
+                             <div class="code-block"><pre><code>python scripts/inference.py --image assets/girl.png \
+--instruction "髪を深緑色にし、服をチェック柄にする。" \
+--enable-model-cpu-offload</code></pre></div>
+                        </li>
+                         <li>ローカルウェイトを使用する場合:
+                             <div class="code-block"><pre><code>python scripts/inference.py --image assets/girl.png \
+--instruction "髪を深緑色にし、服をチェック柄にする。" \
+--flux-path /path/to/flux.1-fill-dev \
+--lora-path /path/to/ICEdit-MoE-LoRA</code></pre></div>
+                        </li>
+                        <li><em>注意: 512px 幅の画像を編集します。その他は自動的にリサイズされます。</em></li>
                     </ul>
                 </div>
-
                 <div class="flow-step">
-                    <h4><i class="fas fa-tasks"></i> 4. インターフェースの使用（主な機能）</h4>
+                    <h4><i class="fas fa-desktop"></i> 4. Gradio デモをローカルで実行</h4>
                     <ul>
-                        <li><strong>Text2Music：</strong> テキストプロンプトと歌詞からオーディオを生成します。</li>
-                        <li><strong>リテイク：</strong> 以前の生成のバリエーションを作成します。</li>
-                        <li><strong>リペイント：</strong> オーディオトラックの一部を選択的に再生成します。</li>
-                        <li><strong>編集：</strong> タグまたは歌詞を変更します（メロディーを保持するオプションあり）。</li>
-                        <li><strong>延長：</strong> 既存のオーディオトラックを長くします。</li>
+                        <li>Gradio UI を起動します:
+                             <div class="code-block"><pre><code>python scripts/gradio_demo.py --port 7860</code></pre></div>
+                        </li>
+                        <li>ブラウザでアクセス: <code>http://127.0.0.1:7860</code></li>
+                        <li>必要に応じて <code>--enable-model-cpu-offload</code> やウェイトパスを追加してください。</li>
                     </ul>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <section id="technical" class="section section-paper">
+    <section id="comparison" class="section section-paper"> <!-- 「technical」から改名 -->
         <div class="container">
-            <h2 class="section-title">ACE-Step技術ハイライト</h2>
-            
-            <div class="technical-highlights-diagram-container">
-                <img src="images/application_map.png" alt="ACE-Step Application Map Diagram" class="technical-highlights-diagram-image">
+            <h2 class="section-title">IC-Edit の利点と比較</h2>
+            <div class="technical-highlights-diagram-container" style="text-align:center; margin-bottom:2rem;">
+                 <p>Gemini や GPT-4O のような商用モデルと比較した場合、ICEDIT メソッド (ic-edit.org で紹介) は、キャラクターIDの保持と指示追従において、同等またはそれ以上の結果を提供します。IC-Edit は完全にオープンソースであり、コストが低く、各画像を約9秒で処理します。ユーザーはより速い速度と強力なパフォーマンスの恩恵を受けられ、ICEDIT は高品質な IC EDIT タスクにとって実用的でアクセスしやすい選択肢となります。</p>
+                <img src="images/icedit-comparison.webp" alt="IC-Edit 比較図" class="technical-highlights-diagram-image" style="max-width:700px; width:100%; border-radius:8px; margin-top:1rem;">
+                <p><em>出典: 説明用プレースホルダー、river-zhang.github.io/ICEdit-gh-pages/ の情報に基づく</em></p>
             </div>
 
-            <div class="technical-flow">
-                <div class="flow-step tech-step">
-                    <h4><i class="fas fa-brain"></i> コアコンセプトとアーキテクチャ</h4>
+            <div class="technical-flow" style="display:flex; flex-wrap:wrap; justify-content:space-around;">
+                <div class="flow-step tech-step" style="flex-basis: 45%; min-width: 300px; margin-bottom:1rem;">
+                    <h4><i class="fas fa-check-circle"></i> IC-Edit の長所</h4>
                     <ul>
-                        <li><strong>オープンソース基盤モデル：</strong> 「音楽のためのStable Diffusion」を目指します。</li>
-                        <li><strong>アーキテクチャ：</strong> Diffusionベースの生成、深層圧縮オートエンコーダ（DCAE）、および軽量線形トランスフォーマーを統合しています。</li>
-                        <li><strong>意味的整合：</strong> MERTとm-hubert（REPA）を使用してトレーニングを強化しています。</li>
+                        <li>最先端の IC EDIT 機能</li>
+                        <li>IC-Edit の効率的なトレーニングデータ使用</li>
+                        <li>ICEDIT による高速画像処理 (約9秒/画像)</li>
+                        <li>ic-edit.org を介したオープンソースフレームワーク</li>
+                        <li>高精度 IC EDIT</li>
+                        <li>強力なキャラクターID保持</li>
                     </ul>
                 </div>
+                <div class="flow-step tech-step" style="flex-basis: 45%; min-width: 300px; margin-bottom:1rem;">
+                    <h4><i class="fas fa-exclamation-triangle"></i> 短所と制限事項</h4>
+                    <ul>
+                        <li>ICEDIT におけるいくつかの持続的な失敗事例</li>
+                        <li>特定の IC-Edit タスクには微調整が必要な場合がある</li>
+                        <li>ICEDIT トレーニングにはデータ制限が存在する</li>
+                        <li>最適な結果はプロンプトエンジニアリングに依存する場合がある</li>
+                    </ul>
+                </div>
+            </div>
+             <div class="paper-links" style="text-align: center; margin-top: 40px;">
+                <a href="https://github.com/River-Zhang/ICEdit" class="btn secondary" target="_blank"><i class="fab fa-github"></i> IC-Edit GitHub</a>
+                <a href="https://arxiv.org/pdf/2404.20690" class="btn primary" target="_blank"><i class="fas fa-file-alt"></i> 研究論文を読む</a>
+            </div>
+        </div>
+    </section>
 
-                <div class="flow-step tech-step">
-                    <h4><i class="fas fa-rocket"></i> 主要性能</h4>
-                    <ul>
-                        <li><strong>速度：</strong> NVIDIA A100で約4分の音楽を20秒で生成します。</li>
-                        <li><strong>品質：</strong> 優れた音楽的コヒーレンス、歌詞の整合性、およびきめ細かい音響ディテール。</li>
-                    </ul>
+    <section id="faq" class="section faq-section">
+        <div class="container">
+            <h2 class="section-title">IC-Edit FAQ (よくある質問)</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>IC-Edit とは何ですか？</h3>
+                    <p>IC-Edit (インコンテキスト編集) は、ic-edit.org で紹介されている、簡単なテキスト指示を使用して画像を編集するための革新的なAIフレームワークです。元の画像のコンテキストを維持しながら、強力な変更を可能にします。</p>
                 </div>
-
-                <div class="flow-step tech-step">
-                    <h4><i class="fas fa-sliders-h"></i> トレーニング不要な制御性</h4>
-                    <ul>
-                        <li><strong>バリエーション生成：</strong> 多様な出力のためにノイズミックスを調整します。</li>
-                        <li><strong>リペイント：</strong> マスク制約付きで特定のオーディオセクションを再生成します。</li>
-                        <li><strong>歌詞編集：</strong> flow-edit技術によりメロディー/ボーカルを保持しながら歌詞を修正します。</li>
-                    </ul>
+                <div class="faq-item">
+                    <h3>ICEDIT は無料で使用できますか？</h3>
+                    <p>IC-Edit はオープンソースプロジェクトです。コードとモデルは通常、特定のライセンスの下で無料で使用できます。Hugging Face のオンラインデモも無料で試すことができます。</p>
                 </div>
-
-                <div class="flow-step tech-step">
-                    <h4><i class="fas fa-puzzle-piece"></i> LoRaファインチューニングアプリケーション</h4>
-                    <ul>
-                        <li><strong>Lyric2Vocal：</strong> 歌詞から直接ボーカルサンプルを生成します。</li>
-                        <li><strong>Text2Samples：</strong> テキストから楽器ループとSFXを作成します。</li>
-                    </ul>
+                <div class="faq-item">
+                    <h3>IC-Edit の画像処理にはどのくらい時間がかかりますか？</h3>
+                    <p>ICEDIT は効率的に設計されており、通常、適切なハードウェアで画像を約9秒で処理します。</p>
                 </div>
-                
-                <div class="flow-step tech-step">
-                    <h4><i class="fas fa-exclamation-triangle"></i> 指摘されている制限事項</h4>
-                    <ul>
-                        <li>出力の不一致（シード/持続時間に敏感）。</li>
-                        <li>一部のスタイル特有の弱点。</li>
-                        <li>ボーカル合成の品質と制御の粒度は、継続的な改善が必要な領域です。</li>
-                    </ul>
+                <div class="faq-item">
+                    <h3>ICEDIT でどのような編集ができますか？</h3>
+                    <p>色やオブジェクトの変更 (例: 「彼女の髪を緑にする」、「帽子を追加する」) から、スタイルの変更 (例: 「スケッチにする」、「水彩画に変える」) まで、幅広い編集が可能です。</p>
                 </div>
-                 <div class="paper-links" style="text-align: center; margin-top: 20px;">
-                        <a href="https://github.com/ace-step/ACE-Step" class="btn secondary" target="_blank"><i class="fab fa-github"></i> GitHubリポジトリ</a>
-                        <a href="https://ace-step-ace-step.hf.space" class="btn primary" target="_blank"><i class="fas fa-globe"></i> オンラインデモ</a>
+                <div class="faq-item">
+                    <h3>IC-Edit を使用するためにアカウントは必要ですか？</h3>
+                    <p>オンラインの Hugging Face デモを基本的な用途で使用する場合、通常アカウントは必要ありません。ローカルインストールの場合、Git や Conda などの標準的な開発ツール以外にアカウントは必要ありません。</p>
+                </div>
+                <div class="faq-item">
+                    <h3>IC-Edit はオープンソースですか？</h3>
+                    <p>はい、IC-Edit はオープンソースプロジェクトです。ソースコードは GitHub (github.com/River-Zhang/ICEdit) で見つけることができ、詳細は ic-edit.org で確認できます。</p>
                 </div>
             </div>
         </div>
     </section>
+
 
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
-                    <img src="images/favicon.svg" alt="ACE-Step Logo">
-                    <h2>ACE-Step</h2>
+                    <img src="images/favicon.svg" alt="IC-Edit ロゴ" style="height: 50px;">
+                    <h2>IC-Edit.org</h2>
                 </div>
                 <div class="footer-links">
                     <div class="footer-column">
@@ -908,26 +561,30 @@ conda activate ace_step</code></pre></div>
                             <li><a href="#features">特徴</a></li>
                             <li><a href="#demos">デモ</a></li>
                             <li><a href="#installation">インストール</a></li>
+                            <li><a href="#comparison">比較</a></li>
+                            <li><a href="#faq">FAQ</a></li>
                         </ul>
                     </div>
                     <div class="footer-column">
                         <h3>リソース</h3>
                         <ul>
-                            <li><a href="https://github.com/ace-step/ACE-Step" target="_blank">GitHub</a></li>
-                            <li><a href="https://huggingface.co/ACE-Step/ACE-Step-v1-3.5B" target="_blank">Hugging Faceモデル</a></li>
-                            <li><a href="https://ace-step.com" target="_blank">プロジェクトページ（例）</a></li> 
+                            <li><a href="https://github.com/River-Zhang/ICEdit" target="_blank">IC-Edit GitHub</a></li>
+                            <li><a href="https://huggingface.co/spaces/RiverZ/ICEdit" target="_blank">Hugging Face デモ</a></li>
+                            <li><a href="https://huggingface.co/sanaka87/ICEdit-MoE-LoRA" target="_blank">Hugging Face モデル</a></li>
+                            <li><a href="https://arxiv.org/pdf/2404.20690" target="_blank">研究論文</a></li>
+                             <li><a href="https://www.ic-edit.org/ja.html">ic-edit.org ホーム</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 ACE-Step. AI音楽生成モデル。</p>
+                <p>&copy; 2025 ic-edit.org. AIによるインコンテキスト画像編集。</p>
                 <div class="footer-disclaimer-group" style="font-size: 0.85em; color: #6c757d; margin: 10px 0;">
-                  <p style="margin-bottom: 5px;">このウェブサイトはAI愛好家による独立したプロジェクトです。</p>
-                  <p style="margin-bottom: 5px;">ACE StudioまたはStepFunチームと公式に提携、承認、または関連しているものではありませんが、</p>
-                  <p>ACE-Stepモデルに関する情報を促進し提供することを目的としています。</p>
+                  <p style="margin-bottom: 5px;">ic-edit.org は、IC-Edit モデルの普及を目的とした、AI愛好家による情報提供ウェブサイトです。</p>
+                  <p style="margin-bottom: 5px;">IC-Edit の元の作成者とは公式に提携、承認、または関連していませんが、</p>
+                  <p>IC-Edit フレームワークに関する明確な情報とリソースを提供することを目指しています。</p>
                 </div>
-                <div class="footer-lang-switch">
+                 <div class="footer-lang-switch">
                   <a href="index.html">EN</a> |
                   <a href="de.html">DE</a> |
                   <a href="es.html">ES</a> |
@@ -942,17 +599,17 @@ conda activate ace_step</code></pre></div>
     <script src="js/script.js"></script>
     <script src="js/seo-animations.js" defer></script>
     <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script defer data-domain="acestep.org" src="https://click.pageview.click/js/script.js"></script>
-    <!-- Google tag (gtag.js) -->
+    <script defer data-domain="ic-edit.org" src="https://click.pageview.click/js/script.js"></script> <!-- data-domain を更新 -->
+    <!-- Google tag (gtag.js) - IDが ic-edit.org 用に正しいことを確認 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3T4GPS7ZK"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-C3T4GPS7ZK');
+      gtag('config', 'G-C3T4GPS7ZK'); // ic-edit.org の Google Analytics ID に置き換えてください
     </script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6762879731814955"
-     crossorigin="anonymous"></script>
+     crossorigin="anonymous"></script> <!-- Adsense クライアントが異なる場合は更新 -->
 </body>
 </html>
