@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="AI music app development, music generation API, developer tutorial, machine learning music, Python music AI, music synthesis programming" />
+    <title>Building Your First AI Music Application: A Complete Guide | ACE-Step Blog</title>
+    <meta name="description" content="Step-by-step tutorial for developers looking to integrate AI music generation into their applications. Covers everything from API setup to advanced customization techniques." />
+    <link rel="canonical" href="https://acestep.org/blog/building-ai-music-app.html">
+    <meta name="google-adsense-account" content="ca-pub-6762879731814955">
+    <!-- Favicon and Touch Icons -->
+    <link rel="shortcut icon" href="../images/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
+    <link rel="mask-icon" href="../images/favicon.svg" color="#8B5CF6" />
+    <link rel="stylesheet" href="../css/styles.css?v=1.4">
+    <link rel="stylesheet" href="../css/seo-styles.css?v=1.4">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      html { scroll-behavior: smooth; }
+      .article-hero {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 120px 0 60px;
+      }
+      .article-content {
+        padding: 60px 0;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+      .article-content h2 {
+        font-size: 2rem;
+        margin: 40px 0 20px;
+        color: var(--text-color);
+        border-bottom: 2px solid var(--primary-color);
+        padding-bottom: 10px;
+      }
+      .article-content h3 {
+        font-size: 1.5rem;
+        margin: 30px 0 15px;
+        color: var(--secondary-color);
+      }
+      .article-content p {
+        margin-bottom: 20px;
+        color: var(--text-muted);
+        font-size: 1.1rem;
+      }
+      .article-content ul, .article-content ol {
+        margin: 20px 0;
+        padding-left: 30px;
+      }
+      .article-content li {
+        margin-bottom: 10px;
+        color: var(--text-muted);
+      }
+      .highlight-box {
+        background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+        border-left: 4px solid var(--primary-color);
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 0 8px 8px 0;
+      }
+      .code-box {
+        background: #1e1e1e;
+        color: #d4d4d4;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        font-family: 'Courier New', monospace;
+        overflow-x: auto;
+        position: relative;
+      }
+      .code-box::before {
+        content: attr(data-lang);
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        font-size: 0.8rem;
+        color: #888;
+        text-transform: uppercase;
+      }
+      .warning-box {
+        background: #fff8f0;
+        border-left: 4px solid #ff9500;
+        padding: 20px;
+        margin: 25px 0;
+        border-radius: 0 8px 8px 0;
+      }
+      .article-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+      }
+      .back-to-blog {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--primary-color);
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .step-counter {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        background: var(--primary-color);
+        color: white;
+        border-radius: 50%;
+        font-weight: bold;
+        margin-right: 10px;
+      }
+    </style>
+</head>
+<body>
+    <div class="cursor"></div>
+    
+    <!-- Navigation -->
+    <nav style="position: fixed; top: 0; width: 100%; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 20px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="../images/favicon.svg" alt="ACE-Step Logo" style="width: 32px; height: 32px;">
+                <span style="font-size: 1.5rem; font-weight: bold; color: var(--text-color);">ACE-Step</span>
+            </div>
+            <ul class="nav-links" style="display: flex; list-style: none; gap: 30px; margin: 0;">
+                <li><a href="../index.html" style="color: var(--text-color); font-weight: 500;">Home</a></li>
+                <li><a href="../about.html" style="color: var(--text-color); font-weight: 500;">About</a></li>
+                <li><a href="../contact.html" style="color: var(--text-color); font-weight: 500;">Contact</a></li>
+                <li><a href="../blog.html" style="color: var(--primary-color); font-weight: 500;">Blog</a></li>
+                <li><a href="https://github.com/ace-step/ACE-Step" target="_blank" style="color: var(--text-color); font-weight: 500;"><i class="fab fa-github"></i> GitHub</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="article-hero">
+        <div class="container">
+            <a href="../blog.html" class="back-to-blog">
+                <i class="fas fa-arrow-left"></i> Back to Blog
+            </a>
+            <h1 style="font-size: 3rem; margin-bottom: 20px; font-weight: 800;">Building Your First AI Music Application: A Complete Guide</h1>
+            <div class="article-meta">
+                <div>
+                    <span style="opacity: 0.9;"><i class="fas fa-calendar"></i> January 20, 2025</span>
+                    <span style="opacity: 0.9; margin-left: 20px;"><i class="fas fa-clock"></i> 10 min read</span>
+                </div>
+                <div>
+                    <span style="opacity: 0.9;"><i class="fas fa-user"></i> Jordan Kim</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Article Content -->
+    <div class="container">
+        <article class="article-content">
+            <p>Integrating AI music generation into your applications opens up exciting possibilities for creating dynamic, personalized, and engaging user experiences. Whether you're building a game that needs adaptive background music, a fitness app that generates motivational tracks, or a creative tool for musicians, this comprehensive guide will walk you through the entire process.</p>
+
+            <p>In this tutorial, we'll build a complete AI music application using ACE-Step, covering everything from basic setup to advanced customization techniques. By the end, you'll have a working application that can generate high-quality music based on user input.</p>
+
+            <h2><span class="step-counter">1</span>Prerequisites and Setup</h2>
+
+            <h3>System Requirements</h3>
+            <p>Before we begin, ensure your development environment meets these requirements:</p>
+            <ul>
+                <li><strong>Python 3.8+:</strong> We'll be using modern Python features</li>
+                <li><strong>GPU Support (Recommended):</strong> NVIDIA GPU with CUDA support for faster generation</li>
+                <li><strong>Memory:</strong> At least 8GB RAM (16GB recommended)</li>
+                <li><strong>Storage:</strong> 10GB free space for models and generated audio</li>
+            </ul>
+
+            <h3>Installing Dependencies</h3>
+            <p>First, create a virtual environment and install the required packages:</p>
+
+            <div class="code-box" data-lang="bash">
+# Create and activate virtual environment
+python -m venv ace_step_env
+source ace_step_env/bin/activate  # On Windows: ace_step_env\Scripts\activate
+
+# Install core dependencies
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+pip install transformers
+pip install librosa
+pip install soundfile
+pip install gradio
+pip install flask
+pip install requests
+            </div>
+
+            <h3>Cloning ACE-Step</h3>
+            <div class="code-box" data-lang="bash">
+# Clone the ACE-Step repository
+git clone https://github.com/ace-step/ACE-Step.git
+cd ACE-Step
+
+# Install ACE-Step specific requirements
+pip install -r requirements.txt
+            </div>
+
+            <div class="warning-box">
+                <h4><i class="fas fa-exclamation-triangle"></i> GPU Setup Note</h4>
+                <p>If you don't have a GPU, the model will run on CPU, but generation will be significantly slower (5-10 minutes vs 30 seconds). Consider using cloud services like Google Colab or AWS for GPU access.</p>
+            </div>
+
+            <h2><span class="step-counter">2</span>Understanding the ACE-Step API</h2>
+
+            <h3>Core Components</h3>
+            <p>ACE-Step provides several key components for music generation:</p>
+            <ul>
+                <li><strong>Model Pipeline:</strong> The main generation engine</li>
+                <li><strong>Audio Processor:</strong> Handles audio encoding/decoding</li>
+                <li><strong>Conditioning System:</strong> Manages text and parameter inputs</li>
+                <li><strong>Generation Configuration:</strong> Controls output parameters</li>
+            </ul>
+
+            <h3>Basic Generation Example</h3>
+            <p>Let's start with a simple music generation example:</p>
+
+            <div class="code-box" data-lang="python">
+import torch
+from ace_step import ACEStepPipeline
+
+# Initialize the pipeline
+device = "cuda" if torch.cuda.is_available() else "cpu"
+pipeline = ACEStepPipeline.from_pretrained(
+    "ACE-Step/ACE-Step-v1-3.5B",
+    torch_dtype=torch.float16 if device == "cuda" else torch.float32
+).to(device)
+
+# Generate music
+prompt = "A peaceful acoustic guitar melody in major key, slow tempo"
+audio = pipeline(
+    prompt=prompt,
+    duration=30,  # 30 seconds
+    temperature=0.8,
+    top_k=50
+)
+
+# Save the generated audio
+import soundfile as sf
+sf.write("generated_music.wav", audio.cpu().numpy(), 16000)
+print("Music generated and saved to generated_music.wav")
+            </div>
+
+            <h2><span class="step-counter">3</span>Building a Web Interface</h2>
+
+            <h3>Creating a Simple Flask Application</h3>
+            <p>Now let's create a web interface that allows users to generate music through a browser:</p>
+
+            <div class="code-box" data-lang="python">
+from flask import Flask, render_template, request, send_file, jsonify
+import os
+import uuid
+import threading
+from ace_step import ACEStepPipeline
+import torch
+import soundfile as sf
+
+app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = 'generated_audio'
+
+# Ensure the upload folder exists
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
+# Initialize the pipeline (this may take a few minutes)
+print("Loading ACE-Step model...")
+device = "cuda" if torch.cuda.is_available() else "cpu"
+pipeline = ACEStepPipeline.from_pretrained(
+    "ACE-Step/ACE-Step-v1-3.5B",
+    torch_dtype=torch.float16 if device == "cuda" else torch.float32
+).to(device)
+print("Model loaded successfully!")
+
+# Store generation tasks
+generation_tasks = {}
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+@app.route('/generate', methods=['POST'])
+def generate_music():
+    data = request.json
+    prompt = data.get('prompt', '')
+    duration = min(int(data.get('duration', 30)), 120)  # Max 2 minutes
+    temperature = float(data.get('temperature', 0.8))
+    
+    # Generate unique task ID
+    task_id = str(uuid.uuid4())
+    generation_tasks[task_id] = {'status': 'processing', 'progress': 0}
+    
+    # Start generation in a separate thread
+    thread = threading.Thread(
+        target=generate_audio_task,
+        args=(task_id, prompt, duration, temperature)
+    )
+    thread.start()
+    
+    return jsonify({'task_id': task_id})
+
+def generate_audio_task(task_id, prompt, duration, temperature):
+    try:
+        # Update progress
+        generation_tasks[task_id]['progress'] = 25
+        
+        # Generate audio
+        audio = pipeline(
+            prompt=prompt,
+            duration=duration,
+            temperature=temperature,
+            top_k=50
+        )
+        
+        generation_tasks[task_id]['progress'] = 75
+        
+        # Save audio file
+        filename = f"{task_id}.wav"
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        sf.write(filepath, audio.cpu().numpy(), 16000)
+        
+        generation_tasks[task_id] = {
+            'status': 'completed',
+            'progress': 100,
+            'filename': filename
+        }
+        
+    except Exception as e:
+        generation_tasks[task_id] = {
+            'status': 'error',
+            'error': str(e)
+        }
+
+@app.route('/status/<task_id>')
+def get_status(task_id):
+    return jsonify(generation_tasks.get(task_id, {'status': 'not_found'}))
+
+@app.route('/download/<filename>')
+def download_file(filename):
+    return send_file(
+        os.path.join(app.config['UPLOAD_FOLDER'], filename),
+        as_attachment=True
+    )
+
+if __name__ == '__main__':
+    app.run(debug=True, host='0.0.0.0', port=5000)
+            </div>
+
+            <h3>HTML Template</h3>
+            <p>Create a `templates/index.html` file for the user interface:</p>
+
+            <div class="code-box" data-lang="html">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #007bff; color: white; padding: 12px 24px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .progress { width: 100%; height: 20px; background: #f0f0f0; border-radius: 10px; overflow: hidden; }
+        .progress-bar { height: 100%; background: #007bff; transition: width 0.3s; }
+        .result { margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🎵 AI Music Generator</h1>
+    <form id="musicForm">
+        <div class="form-group">
+            <label for="prompt">Music Description:</label>
+            <textarea id="prompt" placeholder="Describe the music you want to generate..." rows="3"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="duration">Duration (seconds):</label>
+            <input type="range" id="duration" min="10" max="120" value="30">
+            <span id="durationValue">30</span> seconds
+        </div>
+        
+        <div class="form-group">
+            <label for="temperature">Creativity (Temperature):</label>
+            <input type="range" id="temperature" min="0.1" max="1.5" step="0.1" value="0.8">
+            <span id="temperatureValue">0.8</span>
+        </div>
+        
+        <button type="submit">Generate Music</button>
+    </form>
+
+    <div id="status" style="display: none;">
+        <h3>Generation Progress</h3>
+        <div class="progress">
+            <div id="progressBar" class="progress-bar" style="width: 0%;"></div>
+        </div>
+        <p id="statusText">Processing...</p>
+    </div>
+
+    <div id="result" class="result" style="display: none;">
+        <h3>Generated Music</h3>
+        <audio id="audioPlayer" controls style="width: 100%;"></audio>
+        <br><br>
+        <a id="downloadLink" download>Download Audio File</a>
+    </div>
+
+    <script>
+        // Update slider values
+        document.getElementById('duration').oninput = function() {
+            document.getElementById('durationValue').textContent = this.value;
+        }
+        
+        document.getElementById('temperature').oninput = function() {
+            document.getElementById('temperatureValue').textContent = this.value;
+        }
+
+        // Handle form submission
+        document.getElementById('musicForm').onsubmit = async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                prompt: document.getElementById('prompt').value,
+                duration: document.getElementById('duration').value,
+                temperature: document.getElementById('temperature').value
+            };
+            
+            // Show progress
+            document.getElementById('status').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+            
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(formData)
+                });
+                
+                const data = await response.json();
+                pollStatus(data.task_id);
+                
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        };
+
+        async function pollStatus(taskId) {
+            const response = await fetch(`/status/${taskId}`);
+            const status = await response.json();
+            
+            document.getElementById('progressBar').style.width = status.progress + '%';
+            document.getElementById('statusText').textContent = 
+                status.status === 'processing' ? 'Generating music...' : status.status;
+            
+            if (status.status === 'completed') {
+                document.getElementById('status').style.display = 'none';
+                document.getElementById('result').style.display = 'block';
+                document.getElementById('audioPlayer').src = `/download/${status.filename}`;
+                document.getElementById('downloadLink').href = `/download/${status.filename}`;
+            } else if (status.status === 'error') {
+                alert('Generation failed: ' + status.error);
+            } else {
+                setTimeout(() => pollStatus(taskId), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
+            </div>
+
+            <h2><span class="step-counter">4</span>Advanced Features and Customization</h2>
+
+            <h3>Adding Style Presets</h3>
+            <p>Create predefined styles to make the interface more user-friendly:</p>
+
+            <div class="code-box" data-lang="python">
+MUSIC_PRESETS = {
+    "ambient": {
+        "prompt": "Ambient atmospheric pad, ethereal and dreamy, slow evolution",
+        "temperature": 0.7,
+        "duration": 60
+    },
+    "upbeat": {
+        "prompt": "Energetic electronic dance music, 128 BPM, synthesizers",
+        "temperature": 0.9,
+        "duration": 45
+    },
+    "classical": {
+        "prompt": "Classical piano composition, gentle and melodic, romantic style",
+        "temperature": 0.6,
+        "duration": 90
+    },
+    "jazz": {
+        "prompt": "Smooth jazz trio, walking bass, soft drums, improvisation",
+        "temperature": 1.0,
+        "duration": 75
+    }
+}
+
+@app.route('/preset/<preset_name>')
+def apply_preset(preset_name):
+    if preset_name in MUSIC_PRESETS:
+        return jsonify(MUSIC_PRESETS[preset_name])
+    return jsonify({"error": "Preset not found"}), 404
+            </div>
+
+            <h3>Implementing Real-time Parameters</h3>
+            <p>Add dynamic parameter adjustment during generation:</p>
+
+            <div class="code-box" data-lang="python">
+class AdvancedMusicGenerator:
+    def __init__(self, pipeline):
+        self.pipeline = pipeline
+        self.current_params = {}
+    
+    def generate_with_callbacks(self, prompt, duration, **kwargs):
+        # Custom generation with parameter callbacks
+        def progress_callback(step, total_steps, intermediate_audio=None):
+            progress = (step / total_steps) * 100
+            print(f"Generation progress: {progress:.1f}%")
+            
+            # Optional: Save intermediate results
+            if intermediate_audio is not None and step % 10 == 0:
+                filename = f"intermediate_{step}.wav"
+                sf.write(filename, intermediate_audio.cpu().numpy(), 16000)
+        
+        return self.pipeline(
+            prompt=prompt,
+            duration=duration,
+            callback=progress_callback,
+            **kwargs
+        )
+
+    def batch_generate(self, prompts, **kwargs):
+        """Generate multiple tracks simultaneously"""
+        results = []
+        for prompt in prompts:
+            audio = self.pipeline(prompt=prompt, **kwargs)
+            results.append(audio)
+        return results
+            </div>
+
+            <h3>Audio Post-Processing</h3>
+            <p>Add effects and enhancements to generated audio:</p>
+
+            <div class="code-box" data-lang="python">
+import librosa
+import numpy as np
+from scipy import signal
+
+class AudioProcessor:
+    @staticmethod
+    def apply_reverb(audio, reverb_amount=0.3):
+        """Add reverb effect to audio"""
+        # Simple reverb using delay and feedback
+        delay_samples = int(0.05 * 16000)  # 50ms delay
+        reverb_audio = np.zeros_like(audio)
+        reverb_audio[delay_samples:] = audio[:-delay_samples] * reverb_amount
+        return audio + reverb_audio
+    
+    @staticmethod
+    def normalize_audio(audio, target_loudness=-23.0):
+        """Normalize audio to target loudness (LUFS)"""
+        # Simple peak normalization
+        max_val = np.max(np.abs(audio))
+        if max_val > 0:
+            return audio / max_val * 0.8
+        return audio
+    
+    @staticmethod
+    def apply_eq(audio, low_gain=1.0, mid_gain=1.0, high_gain=1.0):
+        """Apply 3-band EQ"""
+        # Simple EQ using butterworth filters
+        nyquist = 16000 / 2
+        low_freq = 300 / nyquist
+        high_freq = 3000 / nyquist
+        
+        # Low band
+        b_low, a_low = signal.butter(2, low_freq, 'low')
+        low_band = signal.filtfilt(b_low, a_low, audio) * low_gain
+        
+        # High band  
+        b_high, a_high = signal.butter(2, high_freq, 'high')
+        high_band = signal.filtfilt(b_high, a_high, audio) * high_gain
+        
+        # Mid band
+        b_mid, a_mid = signal.butter(2, [low_freq, high_freq], 'band')
+        mid_band = signal.filtfilt(b_mid, a_mid, audio) * mid_gain
+        
+        return low_band + mid_band + high_band
+
+# Usage in your Flask app
+processor = AudioProcessor()
+
+def generate_and_process_audio(task_id, prompt, duration, temperature, effects=None):
+    try:
+        # Generate audio
+        audio = pipeline(prompt=prompt, duration=duration, temperature=temperature)
+        audio_np = audio.cpu().numpy()
+        
+        # Apply effects if specified
+        if effects:
+            if effects.get('reverb'):
+                audio_np = processor.apply_reverb(audio_np, effects['reverb'])
+            if effects.get('eq'):
+                eq = effects['eq']
+                audio_np = processor.apply_eq(
+                    audio_np, 
+                    eq.get('low', 1.0),
+                    eq.get('mid', 1.0), 
+                    eq.get('high', 1.0)
+                )
+        
+        # Normalize
+        audio_np = processor.normalize_audio(audio_np)
+        
+        # Save processed audio
+        filename = f"{task_id}.wav"
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        sf.write(filepath, audio_np, 16000)
+        
+        generation_tasks[task_id] = {
+            'status': 'completed',
+            'progress': 100,
+            'filename': filename
+        }
+        
+    except Exception as e:
+        generation_tasks[task_id] = {
+            'status': 'error',
+            'error': str(e)
+        }
+            </div>
+
+            <h2><span class="step-counter">5</span>Performance Optimization</h2>
+
+            <h3>Model Caching and Memory Management</h3>
+            <div class="code-box" data-lang="python">
+import torch
+import gc
+from contextlib import contextmanager
+
+class OptimizedPipeline:
+    def __init__(self, model_name, device):
+        self.model_name = model_name
+        self.device = device
+        self.pipeline = None
+        self.last_used = 0
+    
+    def load_model(self):
+        if self.pipeline is None:
+            print("Loading model...")
+            self.pipeline = ACEStepPipeline.from_pretrained(
+                self.model_name,
+                torch_dtype=torch.float16 if self.device == "cuda" else torch.float32
+            ).to(self.device)
+            print("Model loaded!")
+    
+    def unload_model(self):
+        if self.pipeline is not None:
+            del self.pipeline
+            self.pipeline = None
+            if self.device == "cuda":
+                torch.cuda.empty_cache()
+            gc.collect()
+            print("Model unloaded to free memory")
+    
+    @contextmanager
+    def model_context(self):
+        self.load_model()
+        try:
+            yield self.pipeline
+        finally:
+            # Optionally unload after use to save memory
+            pass  # Keep model loaded for subsequent requests
+    
+    def generate(self, **kwargs):
+        with self.model_context() as pipeline:
+            return pipeline(**kwargs)
+
+# Use the optimized pipeline
+optimized_pipeline = OptimizedPipeline("ACE-Step/ACE-Step-v1-3.5B", device)
+            </div>
+
+            <h3>Asynchronous Generation with Queue</h3>
+            <div class="code-box" data-lang="python">
+import asyncio
+from concurrent.futures import ThreadPoolExecutor
+import queue
+import threading
+
+class GenerationQueue:
+    def __init__(self, max_workers=2):
+        self.executor = ThreadPoolExecutor(max_workers=max_workers)
+        self.task_queue = queue.Queue()
+        self.results = {}
+        self.worker_thread = threading.Thread(target=self._worker)
+        self.worker_thread.daemon = True
+        self.worker_thread.start()
+    
+    def _worker(self):
+        while True:
+            try:
+                task = self.task_queue.get(timeout=1)
+                if task is None:
+                    break
+                
+                task_id, prompt, duration, temperature = task
+                self.results[task_id] = {'status': 'processing', 'progress': 0}
+                
+                # Submit to thread pool
+                future = self.executor.submit(
+                    self._generate_audio, 
+                    task_id, prompt, duration, temperature
+                )
+                
+                self.task_queue.task_done()
+                
+            except queue.Empty:
+                continue
+    
+    def _generate_audio(self, task_id, prompt, duration, temperature):
+        try:
+            audio = optimized_pipeline.generate(
+                prompt=prompt,
+                duration=duration,
+                temperature=temperature
+            )
+            
+            filename = f"{task_id}.wav"
+            filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            sf.write(filepath, audio.cpu().numpy(), 16000)
+            
+            self.results[task_id] = {
+                'status': 'completed',
+                'progress': 100,
+                'filename': filename
+            }
+            
+        except Exception as e:
+            self.results[task_id] = {
+                'status': 'error',
+                'error': str(e)
+            }
+    
+    def add_task(self, task_id, prompt, duration, temperature):
+        self.task_queue.put((task_id, prompt, duration, temperature))
+        return task_id
+    
+    def get_result(self, task_id):
+        return self.results.get(task_id, {'status': 'not_found'})
+
+# Initialize the queue
+generation_queue = GenerationQueue(max_workers=2)
+            </div>
+
+            <h2><span class="step-counter">6</span>Testing and Deployment</h2>
+
+            <h3>Unit Tests</h3>
+            <div class="code-box" data-lang="python">
+import unittest
+import tempfile
+import os
+
+class TestMusicGenerator(unittest.TestCase):
+    def setUp(self):
+        self.temp_dir = tempfile.mkdtemp()
+        # Initialize test pipeline (could use a smaller model for testing)
+    
+    def test_basic_generation(self):
+        """Test basic music generation"""
+        prompt = "Simple piano melody"
+        duration = 5  # Short for testing
+        
+        # This would normally use your pipeline
+        # audio = pipeline(prompt=prompt, duration=duration)
+        # self.assertIsNotNone(audio)
+        # self.assertGreater(len(audio), 0)
+        pass
+    
+    def test_invalid_parameters(self):
+        """Test handling of invalid parameters"""
+        with self.assertRaises(ValueError):
+            # Test invalid duration
+            pass
+    
+    def test_audio_processing(self):
+        """Test audio post-processing functions"""
+        # Create dummy audio
+        audio = np.random.randn(16000)  # 1 second of noise
+        
+        # Test normalization
+        normalized = AudioProcessor.normalize_audio(audio)
+        self.assertLessEqual(np.max(np.abs(normalized)), 1.0)
+    
+    def tearDown(self):
+        # Clean up temp files
+        import shutil
+        shutil.rmtree(self.temp_dir)
+
+if __name__ == '__main__':
+    unittest.main()
+            </div>
+
+            <h3>Docker Deployment</h3>
+            <div class="code-box" data-lang="dockerfile">
+FROM python:3.9-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    git \
+    libsndfile1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Copy requirements and install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY . .
+
+# Create directory for generated audio
+RUN mkdir -p generated_audio
+
+# Expose port
+EXPOSE 5000
+
+# Set environment variables
+ENV FLASK_APP=app.py
+ENV FLASK_ENV=production
+
+# Run the application
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
+            </div>
+
+            <div class="highlight-box">
+                <h3><i class="fas fa-rocket"></i> Production Deployment Tips</h3>
+                <ul>
+                    <li><strong>Use a proper WSGI server</strong> like Gunicorn or uWSGI instead of Flask's development server</li>
+                    <li><strong>Implement caching</strong> for frequently requested generations</li>
+                    <li><strong>Add rate limiting</strong> to prevent abuse</li>
+                    <li><strong>Use cloud storage</strong> for generated audio files</li>
+                    <li><strong>Monitor GPU memory</strong> and implement proper cleanup</li>
+                </ul>
+            </div>
+
+            <h2>Best Practices and Considerations</h2>
+
+            <h3>User Experience</h3>
+            <ul>
+                <li><strong>Provide clear feedback:</strong> Show progress bars and estimated completion times</li>
+                <li><strong>Set realistic expectations:</strong> Inform users about generation time and quality</li>
+                <li><strong>Offer presets:</strong> Make it easy for users to get started with common styles</li>
+                <li><strong>Allow fine-tuning:</strong> Provide advanced options for power users</li>
+            </ul>
+
+            <h3>Performance Optimization</h3>
+            <ul>
+                <li><strong>Batch processing:</strong> Process multiple requests together when possible</li>
+                <li><strong>Model compression:</strong> Use quantized or distilled models for faster inference</li>
+                <li><strong>Caching:</strong> Store common generations to avoid recomputing</li>
+                <li><strong>Async processing:</strong> Use background tasks for long-running generations</li>
+            </ul>
+
+            <h3>Security and Ethics</h3>
+            <ul>
+                <li><strong>Rate limiting:</strong> Prevent abuse and ensure fair usage</li>
+                <li><strong>Content filtering:</strong> Avoid generating inappropriate content</li>
+                <li><strong>Copyright awareness:</strong> Be mindful of training data and potential copyright issues</li>
+                <li><strong>User privacy:</strong> Handle user data and generated content responsibly</li>
+            </ul>
+
+            <div class="warning-box">
+                <h4><i class="fas fa-shield-alt"></i> Security Considerations</h4>
+                <p>Always validate user inputs, implement proper authentication for production systems, and be aware of potential security implications when allowing users to execute AI models.</p>
+            </div>
+
+            <h2>Conclusion and Next Steps</h2>
+            <p>Congratulations! You've built a complete AI music generation application using ACE-Step. This foundation gives you the tools to create sophisticated music applications tailored to your specific needs.</p>
+
+            <h3>Potential Enhancements</h3>
+            <ul>
+                <li><strong>Multi-track generation:</strong> Generate separate instruments simultaneously</li>
+                <li><strong>Real-time streaming:</strong> Stream audio as it's being generated</li>
+                <li><strong>Collaborative features:</strong> Allow multiple users to collaborate on music</li>
+                <li><strong>Mobile app:</strong> Create native mobile applications</li>
+                <li><strong>Plugin development:</strong> Create plugins for DAWs like Ableton or Logic</li>
+            </ul>
+
+            <h3>Community and Support</h3>
+            <p>Join the ACE-Step community to share your creations, get help, and contribute to the project:</p>
+            <ul>
+                <li><strong>GitHub:</strong> Report issues and contribute code</li>
+                <li><strong>Discord/Forums:</strong> Get help from the community</li>
+                <li><strong>Documentation:</strong> Comprehensive guides and API references</li>
+                <li><strong>Examples:</strong> Community-contributed examples and tutorials</li>
+            </ul>
+
+            <p>The possibilities with AI music generation are endless, and we're excited to see what you'll build. Happy coding, and enjoy creating amazing music with AI!</p>
+        </article>
+    </div>
+
+    <!-- Related Articles -->
+    <section style="background: #f8f9fa; padding: 60px 0;">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 40px; color: var(--text-color);">Related Articles</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);">
+                    <h3 style="font-size: 1.3rem; margin-bottom: 15px; color: var(--text-color);">Understanding Diffusion Models</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Deep dive into the mathematical foundations of diffusion models in music generation.</p>
+                    <a href="diffusion-models-music.html" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Read More →</a>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);">
+                    <h3 style="font-size: 1.3rem; margin-bottom: 15px; color: var(--text-color);">The Future of AI Music Generation</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Explore emerging trends and predictions for AI music technology in 2025.</p>
+                    <a href="future-of-ai-music-2025.html" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Read More →</a>
+                </div>
+                <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);">
+                    <h3 style="font-size: 1.3rem; margin-bottom: 15px; color: var(--text-color);">Creative Prompt Engineering for AI Music</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Master the art of crafting effective prompts for AI music generation.</p>
+                    <a href="prompt-engineering-music.html" style="color: var(--primary-color); font-weight: 600; text-decoration: none;">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" style="background: var(--text-color); color: white; padding: 60px 0 30px;">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px;">
+                <div>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
+                        <img src="../images/favicon.svg" alt="ACE-Step Logo" style="width: 32px; height: 32px;">
+                        <h3 style="font-size: 1.5rem; font-weight: bold;">ACE-Step</h3>
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.8); line-height: 1.6;">Democratizing AI music generation through open-source innovation and community collaboration.</p>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 15px;">Pages</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="../index.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Home</a></li>
+                        <li style="margin-bottom: 8px;"><a href="../about.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">About</a></li>
+                        <li style="margin-bottom: 8px;"><a href="../contact.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Contact</a></li>
+                        <li style="margin-bottom: 8px;"><a href="../blog.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 1.2rem; margin-bottom: 15px;">Resources</h4>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 8px;"><a href="https://github.com/ace-step/ACE-Step" target="_blank" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">GitHub</a></li>
+                        <li style="margin-bottom: 8px;"><a href="../privacy.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Privacy Policy</a></li>
+                        <li style="margin-bottom: 8px;"><a href="../terms.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 20px; text-align: center;">
+                <p style="color: rgba(255, 255, 255, 0.6);">&copy; 2025 ACE-Step. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script defer data-domain="acestep.org" src="https://click.pageview.click/js/script.js"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-C3T4GPS7ZK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-C3T4GPS7ZK');
+    </script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6762879731814955" crossorigin="anonymous"></script>
+</body>
+</html>
